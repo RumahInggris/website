@@ -435,6 +435,21 @@
     '<span class="spark s1">' + STAR + '</span><span class="spark s2">' + STAR + '</span>' +
     '<span class="pbadge b1">Let\'s practice!</span>' +
     '<span class="pbadge b2"><span class="pb-ico" aria-hidden="true">' + ICON.check(18) + '</span><span><b>English Tutor</b><small>Rumah Inggris</small></span></span></div>';
+  /* ---------- Masalah yang umum: tiga kartu ---------- */
+  const PB_ITEMS = [
+    { bg: '#FFE9A8', ac: '#E0A100', q: 'Mau bilang sesuatu, tapi katanya nggak ketemu.', t: 'Kosakata terasa kurang' },
+    { bg: '#FFD3C7', ac: '#FF6B4A', q: 'Sebenarnya tahu jawabannya, tapi malu kalau salah.', t: 'Takut salah ngomong' },
+    { bg: '#DCD6FF', ac: '#4B3FE0', q: 'Kata-katanya ada, tapi susunannya belum pas.', t: 'Bingung menyusun kalimat' }
+  ];
+  function pbSection(btnHtml) {
+    return '<section id="masalah" class="band" style="background:#fff"><div class="container section"><div class="sec-head"><span class="eyebrow">Masalah yang umum</span><h2>Kamu nggak sendirian kalau merasa begini</h2><p class="muted" style="max-width:640px">Tiga hal yang sering bikin belajar Inggris terasa berat. Pernah merasakan salah satunya?</p></div>' +
+      '<div class="pb">' + PB_ITEMS.map((it, i) =>
+        '<article class="pb-card" style="--bg:' + it.bg + ';--ac:' + it.ac + '"><span class="pb-num" aria-hidden="true">' + (i + 1) + '</span><span class="pb-mark" aria-hidden="true">&ldquo;</span>' +
+        '<p class="pb-q">' + it.q + '</p><h3>' + it.t + '</h3></article>').join('') + '</div>' +
+      '<p class="pb-bridge">Kalau kamu pernah merasa begini, course ini dibuat untukmu.</p>' +
+      '<div class="btn-row" style="margin-top:4px">' + btnHtml + '</div></div></section>';
+  }
+
   function landing() {
     const u = user();
     const heroBtn = u
@@ -462,16 +477,11 @@
         '<p class="muted" style="font-size:15px">Dibuat oleh Kang Aldo, English tutor di Rumah Inggris.</p></div>' +
         '<div class="hero-art">' + PORTRAIT + '</div></section>' +
 
-      '<section class="band" style="background:#fff"><div class="container section"><div class="sec-head"><span class="eyebrow">Masalah yang umum</span><h2>Kamu nggak sendirian kalau merasa begini</h2></div><div class="grid">' +
-        '<div class="card" style="background:var(--cream)"><h3 style="font-size:22px;margin-bottom:8px">Kosakata terasa kurang</h3><p class="muted">Mau bilang sesuatu, tapi katanya nggak ketemu.</p>' + helpBox('Kata dipelajari sebagai frasa utuh dalam situasi nyata, lengkap dengan tombol dengar. Mode Sembunyikan arti melatih kamu mengingat dulu sebelum melihat jawaban, lalu kata diulas lagi di akhir pelajaran.') + '</div>' +
-        '<div class="card" style="background:var(--coral-light)"><h3 style="font-size:22px;margin-bottom:8px">Takut salah ngomong</h3><p class="muted">Sebenarnya tahu jawabannya, tapi malu kalau salah.</p>' + helpBox('Kamu belajar dengan kecepatan sendiri, dan setiap jawaban langsung dikoreksi. Kesalahan yang sering terjadi ditampilkan Salah dan Benar berdampingan, jadi kamu tahu itu hal yang wajar. Di langkah Praktikkan kamu bisa membaca dengan suara sendirian, tanpa ada yang menilai, lalu melihat kata mana yang perlu diulang.') + '</div>' +
-        '<div class="card" style="background:var(--lav)"><h3 style="font-size:22px;margin-bottom:8px">Bingung menyusun kalimat</h3><p class="muted">Kata-katanya ada, tapi susunannya belum pas.</p>' + helpBox('Ada dialog dan contoh kalimat, soal menyusun kata, dan pola kalimat yang tinggal diganti isinya, jadi kamu tidak menyusun dari nol.') + '</div>' +
-      '</div></div></section>' +
+      pbSection('<a class="btn btn-primary" href="#pelajaran-salam">Coba pelajaran 1 gratis</a><a class="btn" href="#beli">Beli course</a>') +
 
       cbSection(heroBtn) +
 
-      '<section id="course" class="band" style="background:var(--lav-light)"><div class="container section"><div class="sec-head"><span class="eyebrow">Mulai dari sini</span><h2>Course pertama: ' + esc(COURSE.title) + '</h2><p class="muted" style="margin-top:10px;max-width:640px">Disusun dari materi kelas Rumah Inggris untuk level ' + esc(COURSE.level) + '. Klik pelajaran untuk mencobanya.</p></div><div class="list">' +
-        LESSONS.map((l) => lessonRow(l, 'landing')).join('') + '</div></div></section>' +
+      '<section id="course" class="band" style="background:var(--lav-light)"><div class="container section"><div class="sec-head"><span class="eyebrow">Mulai dari sini</span><h2>Course pertama: ' + esc(COURSE.title) + '</h2><p class="muted" style="margin-top:10px;max-width:640px">' + LESSONS.length + ' pelajaran untuk level ' + esc(COURSE.level) + '. Coba pelajaran 1 gratis untuk merasakan cara belajarnya.</p></div><div class="btn-row"><a class="btn btn-primary" href="#pelajaran-salam">Coba pelajaran 1 gratis</a><a class="btn" href="#beli">Beli course</a></div></div></section>' +
 
       '<section class="container section" style="flex-direction:row;flex-wrap:wrap;align-items:center;gap:40px 56px"><div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:14px"><span class="eyebrow">Koreksi langsung</span><h2>Salah? Langsung dijelaskan.</h2><p class="muted">Tiap jawaban salah punya penjelasan singkat yang meniru cara Kang Aldo mengoreksi di kelas. Kamu bisa salah sebanyak yang kamu mau, tanpa ada yang melihat. Coba contoh di sebelah.</p></div>' +
         '<div class="card card-shadow demo stack" style="flex:1 1 380px"><p class="q-label">Perbaiki kalimat ini</p><p class="q-text" style="font-size:24px">I am come from Bandung.</p><div class="opts">' + demo + '</div>' + demoFb + '</div></section>' +
@@ -533,9 +543,9 @@
         '<path d="M392 67a15 15 0 0 0-8 27v6h16v-6a15 15 0 0 0-8-27z" fill="#FFC93C" stroke="' + N + '" stroke-width="3" stroke-linejoin="round"/><path d="M386 106h12" stroke="' + N + '" stroke-width="3" stroke-linecap="round"/></g>' +
         '<g class="k-pop" style="--d:.8s">' + chip(60, 56, '#DCEBFF', '#3B82F6', 'I', '#1D4ED8', 28) + '</g>' + lab(88, 'siapa', '#1D4ED8', 1.1) +
         '<g class="k-pop" style="--d:1.6s">' + chip(128, 84, '#EBDDFF', '#7C4DFF', 'am', '#5B2BE0', 28) + '</g>' + lab(170, 'kata kerja', '#5B2BE0', 1.9) +
-        '<g class="k-pop" style="--d:2.4s">' + chip(224, 190, '#D8F5EA', '#19B394', 'from Bandung', '#0B7A63', 22) + '</g>' + lab(319, 'asal', '#0B7A63', 2.7) +
+        '<g class="k-pop" style="--d:2.4s">' + chip(224, 170, '#D8F5EA', '#19B394', 'a teacher', '#0B7A63', 24) + '</g>' + lab(309, 'pekerjaan', '#0B7A63', 2.7) +
         '<path class="k-in" style="--d:3.2s" d="M240 200v20M231 213l9 9 9-9" fill="none" stroke="' + N + '" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<g class="k-up" style="--d:3.4s"><rect x="62" y="232" width="356" height="42" rx="21" fill="#FFF8DD" stroke="' + N + '" stroke-width="2.5"/><text x="240" y="260" text-anchor="middle" font-size="21" font-weight="700"><tspan fill="#1D4ED8">Saya </tspan><tspan fill="#5B2BE0">berasal </tspan><tspan fill="#0B7A63">dari Bandung.</tspan></text></g>' +
+        '<g class="k-up" style="--d:3.4s"><rect x="62" y="232" width="356" height="42" rx="21" fill="#FFF8DD" stroke="' + N + '" stroke-width="2.5"/><text x="240" y="260" text-anchor="middle" font-size="21" font-weight="700"><tspan fill="#1D4ED8">Saya </tspan><tspan fill="#5B2BE0">adalah </tspan><tspan fill="#0B7A63">seorang guru.</tspan></text></g>' +
         '<text class="k-in" style="--d:4.2s" x="240" y="330" text-anchor="middle" font-size="16" font-weight="700" fill="' + N + '">Pola kalimat yang tinggal diganti isinya</text></svg>';
     }
     if (k === 2) {
@@ -550,9 +560,9 @@
       const cc = ['#FF6B4A', '#FFC93C', '#19B394', '#6155F2', '#FF8FB1'];
       for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2; conf += '<circle class="c3-cf" cx="388" cy="213" r="' + (i % 2 ? 4 : 3) + '" fill="' + cc[i % 5] + '" style="--x:' + Math.round(Math.cos(a) * 46) + 'px;--y:' + Math.round(Math.sin(a) * 34 - 6) + 'px"/>'; }
       return head + '<g class="k-pop" style="--d:.05s">' + card(30, 300) + pill(56, 46, 72, 'Soal 1') + '</g>' +
-        '<text class="k-in" style="--d:.4s" x="240" y="112" text-anchor="middle" font-size="30" font-weight="700" fill="' + N + '">I ____ from Bandung.</text>' +
+        '<text class="k-in" style="--d:.4s" x="240" y="112" text-anchor="middle" font-size="30" font-weight="700" fill="' + N + '">I ____ a teacher.</text>' +
         '<g class="k-up" style="--d:.5s">' + row(128, 'A', 'is', 'c3-a') + '</g><g class="k-up" style="--d:.65s">' + row(182, 'B', 'am', 'c3-b') + '</g><g class="k-up" style="--d:.8s">' + row(236, 'C', 'are', 'c3-c') + '</g>' +
-        '<text class="c3-fb" x="240" y="311" text-anchor="middle" font-size="16" font-weight="700" fill="#0B7A63">Setelah am, pakai from.</text>' + conf +
+        '<text class="c3-fb" x="240" y="311" text-anchor="middle" font-size="16" font-weight="700" fill="#0B7A63">Untuk I, pakai am.</text>' + conf +
         '<g class="c3-cur"><g class="c3-press"><path d="M0 0v26l7-6 5 11 5-2-5-11h9z" fill="#fff" stroke="' + N + '" stroke-width="2.5" stroke-linejoin="round"/></g></g></svg>';
     }
     if (k === 3) {
@@ -563,10 +573,10 @@
         bars += '<rect class="c4-bar" style="--d:' + (0.4 + i * 0.11).toFixed(2) + 's" x="' + (312 + i * 16) + '" y="' + (206 - hs[5 - i] / 2) + '" width="8" height="' + hs[5 - i] + '" rx="4" fill="#19B394"/>';
       }
       return head + '<g class="k-pop" style="--d:.05s">' + card(30, 300) + pill(56, 46, 148, 'Baca dengan suara') + '</g>' +
-        '<text class="k-in" style="--d:.4s" x="240" y="118" text-anchor="middle" font-size="32" font-weight="700" fill="' + N + '"><tspan class="c4-w a">I </tspan><tspan class="c4-w b">am </tspan><tspan class="c4-w c">from </tspan><tspan class="c4-w d">Bandung.</tspan></text>' +
+        '<text class="k-in" style="--d:.4s" x="240" y="118" text-anchor="middle" font-size="32" font-weight="700" fill="' + N + '"><tspan class="c4-w a">I </tspan><tspan class="c4-w b">am </tspan><tspan class="c4-w c">a </tspan><tspan class="c4-w d">teacher.</tspan></text>' +
         bars + '<circle class="c4-ring" style="--d:0s" cx="240" cy="206" r="36" fill="none" stroke="#4B3FE0" stroke-width="3"/><circle class="c4-ring" style="--d:.8s" cx="240" cy="206" r="36" fill="none" stroke="#4B3FE0" stroke-width="3"/>' +
         '<g class="c4-mic"><circle cx="240" cy="206" r="36" fill="#4B3FE0" stroke="' + N + '" stroke-width="3.5"/><rect x="231" y="189" width="18" height="30" rx="9" fill="#fff"/><path d="M224 208v3a16 16 0 0 0 32 0v-3M240 227v8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>' +
-        '<g class="c4-res"><rect x="86" y="266" width="308" height="42" rx="21" fill="#FFE1D8" stroke="#E5532F" stroke-width="3"/><text x="240" y="293" text-anchor="middle" font-size="16" font-weight="700" fill="#B8391C">Hampir! Ulangi kata: Bandung</text></g></svg>';
+        '<g class="c4-res"><rect x="86" y="266" width="308" height="42" rx="21" fill="#FFE1D8" stroke="#E5532F" stroke-width="3"/><text x="240" y="293" text-anchor="middle" font-size="16" font-weight="700" fill="#B8391C">Hampir! Ulangi kata: teacher</text></g></svg>';
     }
     let cf = '';
     const cols = ['#FF6B4A', '#FFC93C', '#19B394', '#8F86FF', '#FF8FB1', '#4FC3F7'];
@@ -1290,7 +1300,11 @@
     P = { enter: true, id: id, key: key, exIdx: 0, status: null, picked: null, value: '', placed: [], results: [], states: {}, mq: {}, cards: {}, clock: {}, rv: {}, fs: {}, summary: false, complete: false };
   }
   function lockedView(lesson, why) {
-    const title = lessonTitle(lesson);
+    const title = 'isinya masih rahasia';
+    if (why === 'login' && lesson.access === 'premium') {
+      return header(['pelajaran']) + '<main id="main" class="page narrow"><div class="card card-shadow stack lock-card"><span class="chip chip-yellow">' + ICON.lock(14) + 'Premium</span><h1 id="main-title" tabindex="-1" style="font-size:26px">' + unitOf(lesson) + ' ' + lesson.no + ': ' + esc(title) + '</h1>' +
+        '<p>Pelajaran ini bagian dari course premium. Harga: <strong>' + PLACEHOLDER_PRICE + '</strong> sekali bayar.</p><div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="#beli">Beli course</a><a class="btn" href="#beranda">Kembali</a></div></div></main>' + FOOT;
+    }
     if (why === 'login') {
       return header(['pelajaran']) + '<main id="main" class="page narrow"><div class="card card-shadow stack lock-card"><h1 id="main-title" tabindex="-1" style="font-size:26px">' + unitOf(lesson) + ' ' + lesson.no + ': ' + esc(title) + '</h1>' +
         '<p>Pelajaran ini gratis, tapi butuh akun supaya kemajuanmu tersimpan.</p><div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="#masuk-' + lesson.id + '">Buat akun gratis</a><a class="btn" href="#beranda">Kembali</a></div></div></main>' + FOOT;
@@ -1508,14 +1522,20 @@
   function dlCard(lesson, keys, title) {
     const list = (lesson.downloads || []).filter((d) => !keys || keys.indexOf(d.key) >= 0);
     if (!list.length) return '';
+    const isPdf = (d) => d.kind === 'pdf';
+    const hasPdf = list.some(isPdf), hasPpt = list.some((d) => !isPdf(d));
+    const intro = hasPdf && hasPpt ? 'Unduh file PowerPoint (.pptx) untuk kamu pakai sendiri di komputer, atau file PDF untuk dibaca di HP dan dicetak.'
+      : hasPdf ? 'Unduh file PDF untuk dibaca di HP atau komputer, dan dicetak kalau mau belajar di kertas.'
+      : 'Unduh file PowerPoint (.pptx) untuk kamu pakai sendiri di komputer. Bisa dibuka di PowerPoint, Google Slides, atau LibreOffice.';
     return '<section class="card card-shadow stack dl-card" aria-labelledby="dl-h-' + lesson.id + '"><h2 id="dl-h-' + lesson.id + '" style="font-size:22px">' + esc(title || 'Bawa pulang materinya') + '</h2>' +
-      '<p class="muted">Unduh file PowerPoint (.pptx) untuk kamu pakai sendiri di komputer. Bisa dibuka di PowerPoint, Google Slides, atau LibreOffice.</p>' +
-      '<ul class="dl-list">' + list.map((d) => '<li class="dl-item"><span class="dl-ico" aria-hidden="true">PPT</span><div class="dl-txt"><strong>' + esc(d.title) + '</strong><span>' + esc(d.desc) + '</span></div>' +
-        '<a class="btn btn-small btn-yellow dl-btn" href="' + esc(d.file) + '" download="' + esc(d.name) + '" data-dl="' + esc(d.key) + '" data-src="' + esc(d.data || '') + '" data-name="' + esc(d.name) + '"><span aria-hidden="true">⬇</span> Unduh<span class="sr-only"> ' + esc(d.title) + ', file PowerPoint</span></a></li>').join('') + '</ul></section>';
+      '<p class="muted">' + intro + '</p>' +
+      '<ul class="dl-list">' + list.map((d) => '<li class="dl-item"><span class="dl-ico' + (isPdf(d) ? ' pdf' : '') + '" aria-hidden="true">' + (isPdf(d) ? 'PDF' : 'PPT') + '</span><div class="dl-txt"><strong>' + esc(d.title) + '</strong><span>' + esc(d.desc) + '</span></div>' +
+        '<a class="btn btn-small btn-yellow dl-btn" href="' + esc(d.file) + '" download="' + esc(d.name) + '" data-dl="' + esc(d.key) + '" data-src="' + esc(d.data || '') + '" data-name="' + esc(d.name) + '"><span aria-hidden="true">⬇</span> Unduh<span class="sr-only"> ' + esc(d.title) + ', file ' + (isPdf(d) ? 'PDF' : 'PowerPoint') + '</span></a></li>').join('') + '</ul></section>';
   }
 
-  /* tombol unduh PPT: isi file dimuat dari downloads/<topik>.js (base64) lalu disimpan sebagai .pptx */
+  /* tombol unduh PPT/PDF: isi file dimuat dari downloads/<topik>.js (base64) lalu disimpan sebagai .pptx atau .pdf */
   const PPTX_MIME = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
+  const mimeOf = (n) => (/\.pdf$/i.test(n || '') ? 'application/pdf' : PPTX_MIME);
   document.addEventListener('click', function (e) {
     const a = e.target && e.target.closest ? e.target.closest('a.dl-btn') : null;
     if (!a || !a.getAttribute('data-src')) return;
@@ -1525,7 +1545,7 @@
     // unduhan langsung (situs asli, file zip, browser biasa)
     const direct = (u) => {
       try {
-        const url = URL.createObjectURL(new Blob([u], { type: PPTX_MIME }));
+        const url = URL.createObjectURL(new Blob([u], { type: mimeOf(name) }));
         const t = document.createElement('a');
         t.href = url; t.download = name; t.style.display = 'none';
         document.body.appendChild(t); t.click();
@@ -1627,9 +1647,9 @@
     if (P.complete) {
       main = completeView(lesson);
     } else if (step.src === 'learn' || step.src === 'understand') {
-      main = '<div class="stack">' + blocks(lesson[step.src], lesson.id + ':' + step.key) + (step.key === 'pahami' ? dlCard(lesson, ['penjelasan'], 'Mau belajar lagi di komputer?') : '') + '</div>' + stepNav(si, STEPS[si + 1]);
+      main = '<div class="stack">' + blocks(lesson[step.src], lesson.id + ':' + step.key) + (step.key === 'pahami' ? dlCard(lesson, ['penjelasan', 'penjelasan-pdf'], 'Mau belajar lagi di komputer?') : '') + '</div>' + stepNav(si, STEPS[si + 1]);
     } else if (step.src === 'practice' || step.src === 'review') {
-      main = P.summary ? summaryView(lesson, step) : exView(lesson, step.src);
+      main = (P.summary ? summaryView(lesson, step) : exView(lesson, step.src)) + (step.key === 'latihan' ? dlCard(lesson, ['latihan', 'latihan-pdf'], 'Mau latihan di kertas atau komputer?') : '');
     } else if (step.src === 'apply') {
       const a = lesson.apply;
       main = '<section class="card card-shadow stack" aria-labelledby="tugas"><h2 id="tugas" style="font-size:20px">Baca dengan suara <span class="beta-tag">Percobaan</span></h2><p>' + esc(a.prompt) + '</p><p class="beta-note">Koreksi suara masih tahap percobaan dan hasilnya hanya perkiraan. Kalau suaramu tidak terbaca, coba lagi atau tandai sendiri bahwa kamu sudah membaca. Pelajaran tetap bisa kamu selesaikan.</p><div id="rd-root">' + rdHTML(lesson) + '</div></section>' + stepNav(si, STEPS[si + 1]);

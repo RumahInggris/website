@@ -1144,6 +1144,7 @@ body.gram .rd-info { background: #FFF6D6; }
 .dl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .dl-item { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px 16px; background: #fff; border: 2px solid var(--navy); border-radius: 16px; }
 .dl-ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 14px; background: var(--coral); color: #fff; border: 2px solid var(--navy); font-family: var(--font-head); font-weight: 800; font-size: 15px; }
+.dl-ico.pdf { background: var(--navy); }
 .dl-txt { flex: 1 1 220px; display: grid; gap: 2px; min-width: 0; }
 .dl-txt strong { font-family: var(--font-head); font-size: 18px; }
 .dl-txt span { font-size: 15px; color: var(--muted); line-height: 1.45; }
@@ -1831,4 +1832,35 @@ body .card.qx-sum .qs-ring .score { font-size: 30px; white-space: nowrap; }
   .c3-cur { transform: translate(330px, 214px); }
   .c4-w.a, .c4-w.b, .c4-w.c { fill: #0E9F82; } .c4-w.d { fill: #E5532F; }
   .cb-step.on, .cb-step.on .cb-n { transform: none; }
+}
+
+/* Masalah yang umum: tiga kartu */
+.pb { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
+.pb-card { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; min-height: 340px; padding: 34px 30px 30px; border-radius: 32px; background: var(--bg); border: 2px solid var(--navy); box-shadow: 8px 8px 0 var(--navy); transition: transform .18s ease, box-shadow .18s ease; }
+.pb-card:nth-child(2) { transform: rotate(-1deg); }
+.pb-card:nth-child(3) { transform: rotate(.8deg); }
+.pb-card:hover { transform: translate(-3px, -3px) rotate(0); box-shadow: 13px 13px 0 var(--ac); }
+.pb-num { position: absolute; right: 18px; bottom: -34px; font-family: var(--font-head); font-weight: 800; font-size: 210px; line-height: 1; color: var(--ac); opacity: .2; pointer-events: none; }
+.pb-mark { position: relative; font-family: var(--font-head); font-weight: 800; font-size: 120px; line-height: .6; height: 54px; color: var(--ac); }
+.pb-q { position: relative; margin: 0; font-family: var(--font-head); font-weight: 700; font-size: 28px; line-height: 1.3; color: var(--navy); }
+.pb-card h3 { position: relative; align-self: flex-start; margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .4px; background: var(--navy); color: #fff; border-radius: 999px; padding: 7px 16px; }
+.pb-bridge { margin: 10px 0 0; font-family: var(--font-head); font-weight: 600; font-size: 22px; line-height: 1.4; color: var(--navy); }
+@media (max-width: 640px) { .pb { gap: 22px; } .pb-card { min-height: 0; padding: 26px 22px 24px; box-shadow: 6px 6px 0 var(--navy); } .pb-q { font-size: 24px; } .pb-card:nth-child(2), .pb-card:nth-child(3) { transform: none; } .pb-bridge { font-size: 19px; } }
+@media (max-width: 640px) {
+  .pb { gap: 14px; }
+  .pb-card { gap: 8px; padding: 14px 18px 16px; border-radius: 22px; box-shadow: 4px 4px 0 var(--navy); }
+  .pb-mark { font-size: 64px; height: 26px; line-height: .75; }
+  .pb-q { font-size: 18.5px; line-height: 1.3; }
+  .pb-card h3 { font-size: 12.5px; padding: 5px 12px; }
+  .pb-num { font-size: 96px; right: 12px; bottom: -22px; }
+  .pb-bridge { font-size: 17px; margin-top: 4px; }
+}
+@media (max-width: 640px) {
+  .pb { gap: 10px; }
+  .pb-card { gap: 6px; padding: 10px 14px 12px; border-radius: 16px; box-shadow: 3px 3px 0 var(--navy); border-width: 1.5px; justify-content: flex-start; }
+  .pb-mark { display: none; }
+  .pb-card h3 { order: -1; font-size: 11.5px; padding: 3px 10px; }
+  .pb-q { font-size: 16px; line-height: 1.3; }
+  .pb-num { font-size: 64px; right: 10px; bottom: -14px; opacity: .16; }
+  .pb-bridge { font-size: 16px; }
 }

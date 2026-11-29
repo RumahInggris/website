@@ -100,7 +100,9 @@ window.GRAMMAR = {
       minutes: 20,
       downloads: [
         { key: 'penjelasan', title: 'PPT Penjelasan', file: 'downloads/simple-present-penjelasan.pptx', data: 'downloads/simple-present.js', name: 'simple-present-penjelasan.pptx', desc: 'Seluruh materi Pelajari dan Pahami dalam bentuk slide: kapan memakai, rumus, aturan s / es, dan kesalahan umum.' },
-        { key: 'latihan', title: 'PPT Latihan', file: 'downloads/simple-present-latihan.pptx', data: 'downloads/simple-present.js', name: 'simple-present-latihan.pptx', desc: 'Soal latihan dan ulasan, satu soal per slide, lengkap dengan kunci jawaban dan alasannya di bagian akhir.' }
+        { key: 'penjelasan-pdf', kind: 'pdf', title: 'PDF Penjelasan', file: 'downloads/simple-present-penjelasan.pdf', data: 'downloads/simple-present-pdf.js', name: 'simple-present-penjelasan.pdf', desc: 'Materi yang sama dalam bentuk PDF: mudah dibuka di HP, tablet, atau komputer, dan bisa dicetak.' },
+        { key: 'latihan', title: 'PPT Latihan', file: 'downloads/simple-present-latihan.pptx', data: 'downloads/simple-present.js', name: 'simple-present-latihan.pptx', desc: 'Soal latihan dan ulasan, satu soal per slide, lengkap dengan kunci jawaban dan alasannya di bagian akhir.' },
+        { key: 'latihan-pdf', kind: 'pdf', title: 'PDF Latihan', file: 'downloads/simple-present-latihan.pdf', data: 'downloads/simple-present-pdf.js', name: 'simple-present-latihan.pdf', desc: 'Lembar soal A4 siap cetak: soal latihan dan ulasan, dengan kunci jawaban dan alasannya di halaman terakhir.' }
       ],
       learn: [
         {"t": "text", "g": true, "html": "<strong>Simple Present</strong> dipakai untuk hal yang <mark class='hl'>terjadi berulang</mark> atau <mark class='hl'>selalu benar</mark>: kebiasaan, fakta, dan jadwal tetap. Di halaman ini kamu mengenal kapan memakainya dan mendengar kalimat contohnya. Tekan tombol speaker untuk mendengar."},
