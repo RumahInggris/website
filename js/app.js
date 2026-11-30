@@ -24,7 +24,7 @@
   const PLACEHOLDER_DURATION = '[DURASI AKSES]';
 
   /* ---------- ikon ---------- */
-  const svg = (d, size, color) => '<svg aria-hidden="true" width="' + (size || 16) + '" height="' + (size || 16) + '" viewBox="0 0 24 24" fill="none" stroke="' + (color || '#1F2340') + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
+  const svg = (d, size, color) => '<svg aria-hidden="true" width="' + (size || 16) + '" height="' + (size || 16) + '" viewBox="0 0 24 24" fill="none" stroke="' + (color || '#0F2747') + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
   const ICON = {
     check: (s) => svg('<path d="M5 12.5l4.5 4.5L19 7.5"></path>', s),
     lock: (s) => svg('<rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path>', s),
@@ -294,8 +294,8 @@
   const SAMPLE = 'Hello. How are you? I am fine, thank you.';
   let audioOpen = false;
   const FLAG = {
-    us: '<svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="3" fill="#fff"/><g fill="#C8102E"><rect y="0" width="28" height="2.2"/><rect y="4.4" width="28" height="2.2"/><rect y="8.8" width="28" height="2.2"/><rect y="13.2" width="28" height="2.2"/><rect y="17.6" width="28" height="2.4"/></g><rect width="12" height="11" fill="#1F3A93"/><g fill="#fff"><circle cx="3" cy="3" r="1"/><circle cx="6" cy="3" r="1"/><circle cx="9" cy="3" r="1"/><circle cx="4.5" cy="6" r="1"/><circle cx="7.5" cy="6" r="1"/><circle cx="3" cy="9" r="1"/><circle cx="6" cy="9" r="1"/><circle cx="9" cy="9" r="1"/></g><rect width="28" height="20" rx="3" fill="none" stroke="#1F2340" stroke-width="1"/></svg>',
-    gb: '<svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="3" fill="#1F3A93"/><path d="M0 0L28 20M28 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L28 20M28 0L0 20" stroke="#C8102E" stroke-width="1.6"/><path d="M14 0V20M0 10H28" stroke="#fff" stroke-width="6.4"/><path d="M14 0V20M0 10H28" stroke="#C8102E" stroke-width="3.6"/><rect width="28" height="20" rx="3" fill="none" stroke="#1F2340" stroke-width="1"/></svg>'
+    us: '<svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="3" fill="#fff"/><g fill="#C8102E"><rect y="0" width="28" height="2.2"/><rect y="4.4" width="28" height="2.2"/><rect y="8.8" width="28" height="2.2"/><rect y="13.2" width="28" height="2.2"/><rect y="17.6" width="28" height="2.4"/></g><rect width="12" height="11" fill="#1F3A93"/><g fill="#fff"><circle cx="3" cy="3" r="1"/><circle cx="6" cy="3" r="1"/><circle cx="9" cy="3" r="1"/><circle cx="4.5" cy="6" r="1"/><circle cx="7.5" cy="6" r="1"/><circle cx="3" cy="9" r="1"/><circle cx="6" cy="9" r="1"/><circle cx="9" cy="9" r="1"/></g><rect width="28" height="20" rx="3" fill="none" stroke="#0F2747" stroke-width="1"/></svg>',
+    gb: '<svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="3" fill="#1F3A93"/><path d="M0 0L28 20M28 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L28 20M28 0L0 20" stroke="#C8102E" stroke-width="1.6"/><path d="M14 0V20M0 10H28" stroke="#fff" stroke-width="6.4"/><path d="M14 0V20M0 10H28" stroke="#C8102E" stroke-width="3.6"/><rect width="28" height="20" rx="3" fill="none" stroke="#0F2747" stroke-width="1"/></svg>'
   };
   const SPEED_ICO = { vslow: '🐢', slow: '🚶', normal: '🐇' };
   const SPEED_ORDER = ['vslow', 'slow', 'normal'];
@@ -437,9 +437,9 @@
     '<span class="pbadge b2"><span class="pb-ico" aria-hidden="true">' + ICON.check(18) + '</span><span><b>English Tutor</b><small>Rumah Inggris</small></span></span></div>';
   /* ---------- Masalah yang umum: tiga kartu ---------- */
   const PB_ITEMS = [
-    { bg: '#FFE9A8', ac: '#E0A100', q: 'Mau bilang sesuatu, tapi katanya nggak ketemu.', t: 'Kosakata terasa kurang' },
-    { bg: '#FFD3C7', ac: '#FF6B4A', q: 'Sebenarnya tahu jawabannya, tapi malu kalau salah.', t: 'Takut salah ngomong' },
-    { bg: '#DCD6FF', ac: '#4B3FE0', q: 'Kata-katanya ada, tapi susunannya belum pas.', t: 'Bingung menyusun kalimat' }
+    { bg: '#FFE3C4', ac: '#F57C00', q: 'Mau bilang sesuatu, tapi katanya nggak ketemu.', t: 'Kosakata terasa kurang' },
+    { bg: '#D6E6FF', ac: '#1D5FD6', q: 'Sebenarnya tahu jawabannya, tapi malu kalau salah.', t: 'Takut salah ngomong' },
+    { bg: '#FFE3C4', ac: '#F57C00', q: 'Kata-katanya ada, tapi susunannya belum pas.', t: 'Bingung menyusun kalimat' }
   ];
   function pbSection(btnHtml) {
     return '<section id="masalah" class="band" style="background:#fff"><div class="container section"><div class="sec-head"><span class="eyebrow">Masalah yang umum</span><h2>Kamu nggak sendirian kalau merasa begini</h2><p class="muted" style="max-width:640px">Tiga hal yang sering bikin belajar Inggris terasa berat. Pernah merasakan salah satunya?</p></div>' +
@@ -506,32 +506,32 @@
   /* ---------- Cara belajar: tur lima langkah yang bergerak ---------- */
   const CB = { i: 0, hold: false, io: null };
   const CB_STEPS = [
-    ['Pelajari', 'Dengar ekspresi kunci dalam situasi nyata.', '#FFC93C', '#1F2340'],
-    ['Pahami', 'Penjelasan singkat dalam bahasa Indonesia.', '#19B394', '#1F2340'],
-    ['Latihan', 'Jawab soal dan dapat koreksi langsung.', '#FF6B4A', '#1F2340'],
-    ['Praktikkan', 'Baca kalimat dengan suara dan dapat koreksi.', '#4B3FE0', '#fff'],
-    ['Ulas', 'Kuis singkat untuk mengecek.', '#1F2340', '#fff']
+    ['Pelajari', 'Dengar ekspresi kunci dalam situasi nyata.', '#FFA733', '#0F2747'],
+    ['Pahami', 'Penjelasan singkat dalam bahasa Indonesia.', '#3B7BEA', '#fff'],
+    ['Latihan', 'Jawab soal dan dapat koreksi langsung.', '#FF7A1A', '#0F2747'],
+    ['Praktikkan', 'Baca kalimat dengan suara dan dapat koreksi.', '#1D5FD6', '#fff'],
+    ['Ulas', 'Kuis singkat untuk mengecek.', '#0F2747', '#fff']
   ];
   function cbStar(cx, cy, R, d) {
     let p = '';
     for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5; const rr = k % 2 ? R * 0.45 : R; p += (k ? 'L' : 'M') + (cx + Math.cos(a) * rr).toFixed(1) + ' ' + (cy + Math.sin(a) * rr).toFixed(1); }
-    return '<path class="c5-star" style="--d:' + d + 's" d="' + p + 'Z" fill="#FFC93C" stroke="#1F2340" stroke-width="2.5" stroke-linejoin="round"/>';
+    return '<path class="c5-star" style="--d:' + d + 's" d="' + p + 'Z" fill="#FFA733" stroke="#0F2747" stroke-width="2.5" stroke-linejoin="round"/>';
   }
   function cbScene(k) {
-    const N = '#1F2340';
+    const N = '#0F2747';
     const head = '<svg viewBox="0 0 480 360" focusable="false" aria-hidden="true">' +
       '<g class="cb-dec"><circle cx="18" cy="22" r="6" fill="#fff" opacity=".7"/><circle cx="462" cy="342" r="8" fill="#fff" opacity=".55"/><path d="M452 20v14M445 27h14" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></g>';
-    const pill = (x, y, w, t) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="26" rx="13" fill="#FFF1C7" stroke="' + N + '" stroke-width="2"/><text x="' + (x + w / 2) + '" y="' + (y + 18) + '" text-anchor="middle" font-size="13.5" font-weight="700" fill="' + N + '">' + t + '</text>';
+    const pill = (x, y, w, t) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="26" rx="13" fill="#FFEBD2" stroke="' + N + '" stroke-width="2"/><text x="' + (x + w / 2) + '" y="' + (y + 18) + '" text-anchor="middle" font-size="13.5" font-weight="700" fill="' + N + '">' + t + '</text>';
     const card = (y, h) => '<rect x="34" y="' + y + '" width="412" height="' + h + '" rx="26" fill="#fff" stroke="' + N + '" stroke-width="3.5"/>';
     if (k === 0) {
       return head + '<g class="k-pop" style="--d:.05s">' + card(40, 200) + pill(56, 58, 104, 'Di stasiun') + '</g>' +
-        '<rect class="k-wipe" style="--d:.9s;--t:.8s" x="52" y="100" width="252" height="46" rx="10" fill="#FFE08A"/>' +
+        '<rect class="k-wipe" style="--d:.9s;--t:.8s" x="52" y="100" width="252" height="46" rx="10" fill="#FFD9A8"/>' +
         '<text class="k-in" style="--d:.6s" x="64" y="136" font-size="36" font-weight="700" fill="' + N + '">Excuse me,</text>' +
-        '<rect class="k-wipe" style="--d:1.9s;--t:1.3s" x="52" y="158" width="340" height="40" rx="10" fill="#FFE08A"/>' +
+        '<rect class="k-wipe" style="--d:1.9s;--t:1.3s" x="52" y="158" width="340" height="40" rx="10" fill="#FFD9A8"/>' +
         '<text class="k-in" style="--d:1.6s" x="64" y="188" font-size="27" font-weight="700" fill="' + N + '">Where is the station?</text>' +
-        '<text class="k-up" style="--d:3.3s" x="64" y="224" font-size="17" font-weight="600" fill="#4A4F73">Permisi, stasiunnya di mana?</text>' +
-        '<g class="c1-spk"><circle class="c1-ring" style="--d:0s" cx="402" cy="104" r="27" fill="none" stroke="#4B3FE0" stroke-width="3"/><circle class="c1-ring" style="--d:.9s" cx="402" cy="104" r="27" fill="none" stroke="#4B3FE0" stroke-width="3"/>' +
-        '<circle cx="402" cy="104" r="27" fill="#4B3FE0" stroke="' + N + '" stroke-width="3.5"/><path d="M390 98h7l9-7v26l-9-7h-7z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path class="c1-w" d="M411 97q5 7 0 14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path class="c1-w w2" d="M416 91q9 13 0 26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>' +
+        '<text class="k-up" style="--d:3.3s" x="64" y="224" font-size="17" font-weight="600" fill="#4A5F7F">Permisi, stasiunnya di mana?</text>' +
+        '<g class="c1-spk"><circle class="c1-ring" style="--d:0s" cx="402" cy="104" r="27" fill="none" stroke="#1D5FD6" stroke-width="3"/><circle class="c1-ring" style="--d:.9s" cx="402" cy="104" r="27" fill="none" stroke="#1D5FD6" stroke-width="3"/>' +
+        '<circle cx="402" cy="104" r="27" fill="#1D5FD6" stroke="' + N + '" stroke-width="3.5"/><path d="M390 98h7l9-7v26l-9-7h-7z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path class="c1-w" d="M411 97q5 7 0 14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path class="c1-w w2" d="M416 91q9 13 0 26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>' +
         '<g class="k-up" style="--d:1s"><rect x="40" y="272" width="250" height="44" rx="22" fill="#fff" stroke="' + N + '" stroke-width="3"/><text x="165" y="300" text-anchor="middle" font-size="16" font-weight="700" fill="' + N + '">Dengarkan, lalu tirukan</text></g>' +
         '<g class="k-pop" style="--d:.5s"><g class="m-happy" transform="translate(332 238)">' + qMascot('happy', 112) + '</g></g></svg>';
     }
@@ -539,25 +539,25 @@
       const chip = (x, w, f, s, t, tc, fs) => '<rect x="' + x + '" y="142" width="' + w + '" height="50" rx="14" fill="' + f + '" stroke="' + s + '" stroke-width="3"/><text x="' + (x + w / 2) + '" y="' + (142 + 34) + '" text-anchor="middle" font-size="' + fs + '" font-weight="700" fill="' + tc + '">' + t + '</text>';
       const lab = (x, t, c, d) => '<text class="k-in" style="--d:' + d + 's" x="' + x + '" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="' + c + '">' + t + '</text>';
       return head + '<g class="k-pop" style="--d:.05s">' + card(40, 250) + pill(56, 58, 118, 'Pola kalimat') + '</g>' +
-        '<g class="c2-bulb"><circle class="c2-glow" cx="392" cy="82" r="30" fill="#FFE08A"/><g class="c2-rays" fill="none" stroke="' + N + '" stroke-width="3" stroke-linecap="round"><path d="M392 48v7M365 60l5 5M419 60l-5 5M358 84h7M426 84h-7"/></g>' +
-        '<path d="M392 67a15 15 0 0 0-8 27v6h16v-6a15 15 0 0 0-8-27z" fill="#FFC93C" stroke="' + N + '" stroke-width="3" stroke-linejoin="round"/><path d="M386 106h12" stroke="' + N + '" stroke-width="3" stroke-linecap="round"/></g>' +
+        '<g class="c2-bulb"><circle class="c2-glow" cx="392" cy="82" r="30" fill="#FFD9A8"/><g class="c2-rays" fill="none" stroke="' + N + '" stroke-width="3" stroke-linecap="round"><path d="M392 48v7M365 60l5 5M419 60l-5 5M358 84h7M426 84h-7"/></g>' +
+        '<path d="M392 67a15 15 0 0 0-8 27v6h16v-6a15 15 0 0 0-8-27z" fill="#FFA733" stroke="' + N + '" stroke-width="3" stroke-linejoin="round"/><path d="M386 106h12" stroke="' + N + '" stroke-width="3" stroke-linecap="round"/></g>' +
         '<g class="k-pop" style="--d:.8s">' + chip(60, 56, '#DCEBFF', '#3B82F6', 'I', '#1D4ED8', 28) + '</g>' + lab(88, 'siapa', '#1D4ED8', 1.1) +
-        '<g class="k-pop" style="--d:1.6s">' + chip(128, 84, '#EBDDFF', '#7C4DFF', 'am', '#5B2BE0', 28) + '</g>' + lab(170, 'kata kerja', '#5B2BE0', 1.9) +
+        '<g class="k-pop" style="--d:1.6s">' + chip(128, 84, '#DDE9FF', '#4D8EFF', 'am', '#2B6DE0', 28) + '</g>' + lab(170, 'kata kerja', '#2B6DE0', 1.9) +
         '<g class="k-pop" style="--d:2.4s">' + chip(224, 170, '#D8F5EA', '#19B394', 'a teacher', '#0B7A63', 24) + '</g>' + lab(309, 'pekerjaan', '#0B7A63', 2.7) +
         '<path class="k-in" style="--d:3.2s" d="M240 200v20M231 213l9 9 9-9" fill="none" stroke="' + N + '" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<g class="k-up" style="--d:3.4s"><rect x="62" y="232" width="356" height="42" rx="21" fill="#FFF8DD" stroke="' + N + '" stroke-width="2.5"/><text x="240" y="260" text-anchor="middle" font-size="21" font-weight="700"><tspan fill="#1D4ED8">Saya </tspan><tspan fill="#5B2BE0">adalah </tspan><tspan fill="#0B7A63">seorang guru.</tspan></text></g>' +
+        '<g class="k-up" style="--d:3.4s"><rect x="62" y="232" width="356" height="42" rx="21" fill="#FFF4E8" stroke="' + N + '" stroke-width="2.5"/><text x="240" y="260" text-anchor="middle" font-size="21" font-weight="700"><tspan fill="#1D4ED8">Saya </tspan><tspan fill="#2B6DE0">adalah </tspan><tspan fill="#0B7A63">seorang guru.</tspan></text></g>' +
         '<text class="k-in" style="--d:4.2s" x="240" y="330" text-anchor="middle" font-size="16" font-weight="700" fill="' + N + '">Pola kalimat yang tinggal diganti isinya</text></svg>';
     }
     if (k === 2) {
       const row = (y, l, w, cls) => '<g class="' + cls + '"><rect x="60" y="' + y + '" width="360" height="46" rx="14" fill="#fff" stroke="' + N + '" stroke-width="2.5"/>' +
-        (cls === 'c3-a' ? '<rect class="c3-bad" x="60" y="' + y + '" width="360" height="46" rx="14" fill="#FFE1D8" stroke="#E5532F" stroke-width="3"/>' : '') +
+        (cls === 'c3-a' ? '<rect class="c3-bad" x="60" y="' + y + '" width="360" height="46" rx="14" fill="#FFE8D4" stroke="#E5532F" stroke-width="3"/>' : '') +
         (cls === 'c3-b' ? '<rect class="c3-ok" x="60" y="' + y + '" width="360" height="46" rx="14" fill="#D8F5EA" stroke="#19B394" stroke-width="3"/>' : '') +
-        '<circle cx="86" cy="' + (y + 23) + '" r="14" fill="#F3F1FF" stroke="' + N + '" stroke-width="2"/><text x="86" y="' + (y + 29) + '" text-anchor="middle" font-size="15" font-weight="700" fill="' + N + '">' + l + '</text>' +
+        '<circle cx="86" cy="' + (y + 23) + '" r="14" fill="#F0F6FF" stroke="' + N + '" stroke-width="2"/><text x="86" y="' + (y + 29) + '" text-anchor="middle" font-size="15" font-weight="700" fill="' + N + '">' + l + '</text>' +
         '<text x="116" y="' + (y + 31) + '" font-size="22" font-weight="700" fill="' + N + '">' + w + '</text>' +
         (cls === 'c3-a' ? '<text class="c3-badt" x="404" y="' + (y + 29) + '" text-anchor="end" font-size="14" font-weight="700" fill="#C2381A">Belum tepat</text>' : '') +
         (cls === 'c3-b' ? '<g class="c3-okt"><text x="368" y="' + (y + 29) + '" text-anchor="end" font-size="14" font-weight="700" fill="#0B7A63">Tepat!</text><circle cx="388" cy="' + (y + 23) + '" r="12" fill="#19B394" stroke="' + N + '" stroke-width="2"/><path d="M382 ' + (y + 23) + 'l4.5 4.5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>' : '') + '</g>';
       let conf = '';
-      const cc = ['#FF6B4A', '#FFC93C', '#19B394', '#6155F2', '#FF8FB1'];
+      const cc = ['#FF7A1A', '#FFA733', '#19B394', '#3B7BEA', '#FFB366'];
       for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2; conf += '<circle class="c3-cf" cx="388" cy="213" r="' + (i % 2 ? 4 : 3) + '" fill="' + cc[i % 5] + '" style="--x:' + Math.round(Math.cos(a) * 46) + 'px;--y:' + Math.round(Math.sin(a) * 34 - 6) + 'px"/>'; }
       return head + '<g class="k-pop" style="--d:.05s">' + card(30, 300) + pill(56, 46, 72, 'Soal 1') + '</g>' +
         '<text class="k-in" style="--d:.4s" x="240" y="112" text-anchor="middle" font-size="30" font-weight="700" fill="' + N + '">I ____ a teacher.</text>' +
@@ -569,26 +569,26 @@
       let bars = '';
       const hs = [14, 26, 38, 22, 32, 16];
       for (let i = 0; i < 6; i++) {
-        bars += '<rect class="c4-bar" style="--d:' + (i * 0.13).toFixed(2) + 's" x="' + (70 + i * 16) + '" y="' + (206 - hs[i] / 2) + '" width="8" height="' + hs[i] + '" rx="4" fill="#4B3FE0"/>';
+        bars += '<rect class="c4-bar" style="--d:' + (i * 0.13).toFixed(2) + 's" x="' + (70 + i * 16) + '" y="' + (206 - hs[i] / 2) + '" width="8" height="' + hs[i] + '" rx="4" fill="#1D5FD6"/>';
         bars += '<rect class="c4-bar" style="--d:' + (0.4 + i * 0.11).toFixed(2) + 's" x="' + (312 + i * 16) + '" y="' + (206 - hs[5 - i] / 2) + '" width="8" height="' + hs[5 - i] + '" rx="4" fill="#19B394"/>';
       }
       return head + '<g class="k-pop" style="--d:.05s">' + card(30, 300) + pill(56, 46, 148, 'Baca dengan suara') + '</g>' +
         '<text class="k-in" style="--d:.4s" x="240" y="118" text-anchor="middle" font-size="32" font-weight="700" fill="' + N + '"><tspan class="c4-w a">I </tspan><tspan class="c4-w b">am </tspan><tspan class="c4-w c">a </tspan><tspan class="c4-w d">teacher.</tspan></text>' +
-        bars + '<circle class="c4-ring" style="--d:0s" cx="240" cy="206" r="36" fill="none" stroke="#4B3FE0" stroke-width="3"/><circle class="c4-ring" style="--d:.8s" cx="240" cy="206" r="36" fill="none" stroke="#4B3FE0" stroke-width="3"/>' +
-        '<g class="c4-mic"><circle cx="240" cy="206" r="36" fill="#4B3FE0" stroke="' + N + '" stroke-width="3.5"/><rect x="231" y="189" width="18" height="30" rx="9" fill="#fff"/><path d="M224 208v3a16 16 0 0 0 32 0v-3M240 227v8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>' +
-        '<g class="c4-res"><rect x="86" y="266" width="308" height="42" rx="21" fill="#FFE1D8" stroke="#E5532F" stroke-width="3"/><text x="240" y="293" text-anchor="middle" font-size="16" font-weight="700" fill="#B8391C">Hampir! Ulangi kata: teacher</text></g></svg>';
+        bars + '<circle class="c4-ring" style="--d:0s" cx="240" cy="206" r="36" fill="none" stroke="#1D5FD6" stroke-width="3"/><circle class="c4-ring" style="--d:.8s" cx="240" cy="206" r="36" fill="none" stroke="#1D5FD6" stroke-width="3"/>' +
+        '<g class="c4-mic"><circle cx="240" cy="206" r="36" fill="#1D5FD6" stroke="' + N + '" stroke-width="3.5"/><rect x="231" y="189" width="18" height="30" rx="9" fill="#fff"/><path d="M224 208v3a16 16 0 0 0 32 0v-3M240 227v8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>' +
+        '<g class="c4-res"><rect x="86" y="266" width="308" height="42" rx="21" fill="#FFE8D4" stroke="#E5532F" stroke-width="3"/><text x="240" y="293" text-anchor="middle" font-size="16" font-weight="700" fill="#B8391C">Hampir! Ulangi kata: teacher</text></g></svg>';
     }
     let cf = '';
-    const cols = ['#FF6B4A', '#FFC93C', '#19B394', '#8F86FF', '#FF8FB1', '#4FC3F7'];
+    const cols = ['#FF7A1A', '#FFA733', '#19B394', '#86B2FF', '#FFB366', '#4FC3F7'];
     for (let i = 0; i < 16; i++) cf += '<rect class="c5-cf" x="' + (24 + ((i * 59) % 440)) + '" y="-20" width="' + (i % 3 ? 8 : 6) + '" height="' + (i % 3 ? 12 : 6) + '" rx="2" fill="' + cols[i % 6] + '" style="--d:' + (2.2 + (i % 8) * 0.28).toFixed(2) + 's;--s:' + (2.6 + (i % 5) * 0.35).toFixed(2) + 's;--r:' + ((i * 97) % 540 - 270) + 'deg"/>';
     return head + '<g class="k-pop" style="--d:.05s">' + card(30, 300) + pill(56, 46, 110, 'Kuis singkat') + '</g>' +
       '<circle cx="160" cy="176" r="64" fill="none" stroke="#EEF0FA" stroke-width="16"/>' +
       '<circle class="c5-arc" cx="160" cy="176" r="64" fill="none" stroke="#19B394" stroke-width="16" stroke-linecap="round" stroke-dasharray="402.1" stroke-dashoffset="80.4" transform="rotate(-90 160 176)"/>' +
       '<text class="k-in" style="--d:1.2s" x="160" y="192" text-anchor="middle" font-size="44" font-weight="700" fill="' + N + '">4/5</text>' +
-      '<text class="k-in" style="--d:1.4s" x="160" y="278" text-anchor="middle" font-size="16" font-weight="700" fill="#4A4F73">4 dari 5 benar</text>' +
+      '<text class="k-in" style="--d:1.4s" x="160" y="278" text-anchor="middle" font-size="16" font-weight="700" fill="#4A5F7F">4 dari 5 benar</text>' +
       cbStar(290, 128, 22, 1.5) + cbStar(342, 128, 22, 1.9) + cbStar(394, 128, 22, 2.3) +
       '<text class="k-up" style="--d:2.6s" x="342" y="196" text-anchor="middle" font-size="28" font-weight="700" fill="' + N + '">Mantap!</text>' +
-      '<text class="k-up" style="--d:2.8s" x="342" y="222" text-anchor="middle" font-size="17" font-weight="600" fill="#4A4F73">Nilai 80%</text>' +
+      '<text class="k-up" style="--d:2.8s" x="342" y="222" text-anchor="middle" font-size="17" font-weight="600" fill="#4A5F7F">Nilai 80%</text>' +
       '<g class="k-pop" style="--d:3.1s"><rect x="262" y="242" width="160" height="36" rx="18" fill="#D8F5EA" stroke="#19B394" stroke-width="2.5"/><text x="342" y="266" text-anchor="middle" font-size="15" font-weight="700" fill="#0B7A63">Pelajaran selesai</text></g>' +
       cf + '</svg>';
   }
@@ -741,11 +741,11 @@
     return st.only ? base.filter((i) => kn.indexOf(i) < 0) : base;
   }
   /* animasi kecil (tampak dari atas) untuk kata arah di kartu hafalan: mobil atau orang bergerak */
-  const MV = { navy: '#1F2340', acc: '#4B3FE0', road: '#CFD3E6', route: '#FF6B4A', sun: '#FFC93C', mint: '#DDF6EF' };
+  const MV = { navy: '#0F2747', acc: '#1D5FD6', road: '#CFD3E6', route: '#FF7A1A', sun: '#FFA733', mint: '#DDF6EF' };
   function mvCar(brake) {
     const bl = brake ? ' class="mv-brake" style="animation-duration:' + brake + 's"' : '';
     return '<rect x="-16" y="-9" width="32" height="18" rx="6" fill="' + MV.acc + '" stroke="' + MV.navy + '" stroke-width="2"/>' +
-      '<rect x="-8" y="-6" width="10" height="12" rx="2" fill="#3A30C4"/>' +
+      '<rect x="-8" y="-6" width="10" height="12" rx="2" fill="#3066C4"/>' +
       '<rect x="2" y="-6" width="7" height="12" rx="2" fill="' + MV.mint + '" stroke="' + MV.navy + '" stroke-width="1"/>' +
       '<rect x="13" y="-7.5" width="3.5" height="4.5" rx="1" fill="' + MV.sun + '"/><rect x="13" y="3" width="3.5" height="4.5" rx="1" fill="' + MV.sun + '"/>' +
       '<rect x="-17" y="-7.5" width="3.5" height="4.5" rx="1" fill="#FF3B30"' + (brake ? bl : ' opacity=".55"') + '/><rect x="-17" y="3" width="3.5" height="4.5" rx="1" fill="#FF3B30"' + (brake ? bl : ' opacity=".55"') + '/>';
@@ -801,7 +801,7 @@
   };
   /* kata posisi: gedung sasaran (kuning) berdenyut, gedung acuan berwarna ungu muda */
   function mvB(x, y, w, h, kind) {
-    const f = kind === 't' ? MV.sun : '#E8E4FF';
+    const f = kind === 't' ? MV.sun : '#E1EDFF';
     return '<g' + (kind === 'f' ? ' opacity=".45"' : '') + '><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" fill="' + f + '" stroke="' + MV.navy + '" stroke-width="2"/>' +
       '<rect x="' + (x + 8) + '" y="' + (y + 8) + '" width="8" height="6" fill="' + MV.mint + '" stroke="' + MV.navy + '" stroke-width="1"/><rect x="' + (x + w - 16) + '" y="' + (y + 8) + '" width="8" height="6" fill="' + MV.mint + '" stroke="' + MV.navy + '" stroke-width="1"/>' +
       (kind === 't' ? '<rect class="mv-pulse" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" fill="none" stroke="' + MV.route + '" stroke-width="3"/>' : '') + '</g>';
@@ -944,12 +944,12 @@
   function rvState(k) { return (P.rv[k] = P.rv[k] || { open: {} }); }
   function miniClock(h, m) {
     const ah = (h % 12) * 30 + m * 0.5; const am = m * 6; let t = '';
-    for (let i = 0; i < 12; i++) { const a = (i * 30 * Math.PI) / 180; t += '<line x1="' + (50 + 37 * Math.sin(a)).toFixed(1) + '" y1="' + (50 - 37 * Math.cos(a)).toFixed(1) + '" x2="' + (50 + 42 * Math.sin(a)).toFixed(1) + '" y2="' + (50 - 42 * Math.cos(a)).toFixed(1) + '" stroke="' + (i % 3 === 0 ? '#1F2340' : '#8E89C4') + '" stroke-width="' + (i % 3 === 0 ? 3 : 2) + '" stroke-linecap="round"/>'; }
-    return '<svg viewBox="0 0 100 100" class="rv-clock" aria-hidden="true"><defs><radialGradient id="mclkf" cx="50%" cy="38%" r="72%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1EFFC"/></radialGradient></defs>' +
-      '<circle cx="50" cy="50" r="47" fill="url(#mclkf)" stroke="#1F2340" stroke-width="3"/>' + t +
-      '<polygon points="48,54 52,54 51,26 49,26" fill="#1F2340" stroke="#1F2340" stroke-width="2" stroke-linejoin="round" transform="rotate(' + ah + ' 50 50)"/>' +
-      '<polygon points="49,56 51,56 50.6,14 49.4,14" fill="#4B3FE0" stroke="#4B3FE0" stroke-width="1.6" stroke-linejoin="round" transform="rotate(' + am + ' 50 50)"/>' +
-      '<circle cx="50" cy="50" r="4.2" fill="#FFFFFF" stroke="#1F2340" stroke-width="2"/><circle cx="50" cy="50" r="1.6" fill="#4B3FE0"/></svg>';
+    for (let i = 0; i < 12; i++) { const a = (i * 30 * Math.PI) / 180; t += '<line x1="' + (50 + 37 * Math.sin(a)).toFixed(1) + '" y1="' + (50 - 37 * Math.cos(a)).toFixed(1) + '" x2="' + (50 + 42 * Math.sin(a)).toFixed(1) + '" y2="' + (50 - 42 * Math.cos(a)).toFixed(1) + '" stroke="' + (i % 3 === 0 ? '#0F2747' : '#899FC4') + '" stroke-width="' + (i % 3 === 0 ? 3 : 2) + '" stroke-linecap="round"/>'; }
+    return '<svg viewBox="0 0 100 100" class="rv-clock" aria-hidden="true"><defs><radialGradient id="mclkf" cx="50%" cy="38%" r="72%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFF4FC"/></radialGradient></defs>' +
+      '<circle cx="50" cy="50" r="47" fill="url(#mclkf)" stroke="#0F2747" stroke-width="3"/>' + t +
+      '<polygon points="48,54 52,54 51,26 49,26" fill="#0F2747" stroke="#0F2747" stroke-width="2" stroke-linejoin="round" transform="rotate(' + ah + ' 50 50)"/>' +
+      '<polygon points="49,56 51,56 50.6,14 49.4,14" fill="#1D5FD6" stroke="#1D5FD6" stroke-width="1.6" stroke-linejoin="round" transform="rotate(' + am + ' 50 50)"/>' +
+      '<circle cx="50" cy="50" r="4.2" fill="#FFFFFF" stroke="#0F2747" stroke-width="2"/><circle cx="50" cy="50" r="1.6" fill="#1D5FD6"/></svg>';
   }
   function flipEx(it, x) {
     if (!it.flip) return '';
@@ -1005,7 +1005,7 @@
       (b.text ? '<p class="vid-note">' + esc(b.text) + '</p>' : '') + '</section>';
   }
   function roleKeyHTML(b) {
-    const rows = [['s', 'Subject', 'pelaku, atau yang sedang dibicarakan'], ['v', 'Verb / Auxiliary verb', 'kata kerja dan kata bantu (do, does, is)'], ['o', 'Object', 'yang dikenai pekerjaan'], ['a', 'Adverb', 'keterangan: kapan, di mana, atau seberapa sering'], ['j', 'Adjective', 'kata sifat']];
+    const rows = [['s', 'Subject', 'pelaku, atau yang sedang dibicarakan'], ['v', 'Verb / Auxiliary verb', 'kata kerja dan kata bantu (' + esc(b.aux || 'do, does, is') + ')'], ['o', 'Object', 'yang dikenai pekerjaan'], ['a', 'Adverb', 'keterangan: kapan, di mana, atau seberapa sering'], ['j', 'Adjective', 'kata sifat']];
     return '<section class="card stack rk-sec"><h3 style="font-size:20px">' + esc(b.title || 'Kunci warna kalimat') + '</h3><ul class="rk-list">' +
       rows.map((r) => '<li class="rk-' + r[0] + '"><span class="rk-name r-' + r[0] + '">' + r[1] + '</span><span class="rk-mean">' + r[2] + '</span></li>').join('') + '</ul>' +
       (b.example ? '<p class="rk-ex">' + rich(b.example) + '</p>' : '') + (b.note ? '<p class="rk-note">' + rich(b.note) + '</p>' : '') + '</section>';
@@ -1014,7 +1014,7 @@
     return '<div class="key-box"><span class="key-label">' + esc(b.label || 'Inti materi') + '</span><p>' + rich(b.text) + '</p></div>';
   }
   function formulaHTML(b) {
-    const legend = '<p class="fm-legend"><span class="fm-chip s">Subject</span><span class="fm-chip v">Verb / Auxiliary</span><span class="fm-chip x">Akhiran s / es</span></p>';
+    const legend = '<p class="fm-legend"><span class="fm-chip s">Subject</span><span class="fm-chip v">Verb / Auxiliary</span><span class="fm-chip x">' + esc(b.end || 'Akhiran s / es') + '</span></p>';
     const rows = (b.rows || []).map((r) => '<div class="fm-row"><span class="fm-label">' + esc(r.label) + '</span><div class="fm-line">' +
       r.parts.map((q, i) => (i ? '<span class="fm-plus" aria-hidden="true">+</span>' : '') + '<span class="fm-chip ' + q[1] + '">' + rich(q[0]) + '</span>').join('') + '</div>' +
       (r.ex ? '<div class="fm-ex">' + sayBtn(plain(r.ex)) + '<span>' + rich(r.ex) + '</span></div>' : '') + '</div>').join('');
@@ -1097,18 +1097,18 @@
     for (let i = 0; i < 60; i++) {
       const a = (i * 6 * Math.PI) / 180; const big = i % 5 === 0;
       const r1 = big ? 122 : 128; const r2 = 134;
-      t += '<line x1="' + (150 + r1 * Math.sin(a)).toFixed(1) + '" y1="' + (150 - r1 * Math.cos(a)).toFixed(1) + '" x2="' + (150 + r2 * Math.sin(a)).toFixed(1) + '" y2="' + (150 - r2 * Math.cos(a)).toFixed(1) + '" stroke="' + (big ? '#1F2340' : '#B9B4DC') + '" stroke-width="' + (big ? 3 : 1.2) + '" stroke-linecap="round"/>';
+      t += '<line x1="' + (150 + r1 * Math.sin(a)).toFixed(1) + '" y1="' + (150 - r1 * Math.cos(a)).toFixed(1) + '" x2="' + (150 + r2 * Math.sin(a)).toFixed(1) + '" y2="' + (150 - r2 * Math.cos(a)).toFixed(1) + '" stroke="' + (big ? '#0F2747' : '#B4C3DC') + '" stroke-width="' + (big ? 3 : 1.2) + '" stroke-linecap="round"/>';
     }
     let nums = '';
     for (let n = 1; n <= 12; n++) {
       const a = (n * 30 * Math.PI) / 180; const main = n % 3 === 0;
-      nums += '<text x="' + (150 + 101 * Math.sin(a)).toFixed(1) + '" y="' + (150 - 101 * Math.cos(a)).toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-family="Poppins,Segoe UI,sans-serif" font-weight="' + (main ? 700 : 500) + '" font-size="' + (face === 'roman' ? 16 : 23) + '" stroke="#F6F5FF" stroke-width="5" stroke-linejoin="round" paint-order="stroke" fill="' + (main ? '#1F2340' : '#4A4E78') + '">' + (face === 'roman' ? ROMAN[n % 12] : n) + '</text>';
+      nums += '<text x="' + (150 + 101 * Math.sin(a)).toFixed(1) + '" y="' + (150 - 101 * Math.cos(a)).toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-family="Poppins,Segoe UI,sans-serif" font-weight="' + (main ? 700 : 500) + '" font-size="' + (face === 'roman' ? 16 : 23) + '" stroke="#F5F9FF" stroke-width="5" stroke-linejoin="round" paint-order="stroke" fill="' + (main ? '#0F2747' : '#4A4E78') + '">' + (face === 'roman' ? ROMAN[n % 12] : n) + '</text>';
     }
-    return '<svg viewBox="0 0 300 300" class="clk-svg" aria-hidden="true"><defs><radialGradient id="clkf" cx="50%" cy="38%" r="72%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1EFFC"/></radialGradient></defs>' +
-      '<circle cx="150" cy="150" r="146" fill="#FFFFFF" stroke="#1F2340" stroke-width="3"/><circle cx="150" cy="150" r="139" fill="url(#clkf)" stroke="#E2DFF5" stroke-width="2"/>' + t +
-      '<g class="hand hh" style="transform:rotate(' + ah + 'deg)"><polygon points="145,162 155,162 153,88 147,88" fill="#1F2340" stroke="#1F2340" stroke-width="3" stroke-linejoin="round"/></g>' +
-      '<g class="hand hm" style="transform:rotate(' + am + 'deg)"><polygon points="147,168 153,168 151.6,42 148.4,42" fill="#4B3FE0" stroke="#4B3FE0" stroke-width="2.5" stroke-linejoin="round"/></g>' + nums +
-      '<circle cx="150" cy="150" r="9" fill="#FFFFFF" stroke="#1F2340" stroke-width="3"/><circle cx="150" cy="150" r="3.5" fill="#4B3FE0"/></svg>';
+    return '<svg viewBox="0 0 300 300" class="clk-svg" aria-hidden="true"><defs><radialGradient id="clkf" cx="50%" cy="38%" r="72%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFF4FC"/></radialGradient></defs>' +
+      '<circle cx="150" cy="150" r="146" fill="#FFFFFF" stroke="#0F2747" stroke-width="3"/><circle cx="150" cy="150" r="139" fill="url(#clkf)" stroke="#DFE7F5" stroke-width="2"/>' + t +
+      '<g class="hand hh" style="transform:rotate(' + ah + 'deg)"><polygon points="145,162 155,162 153,88 147,88" fill="#0F2747" stroke="#0F2747" stroke-width="3" stroke-linejoin="round"/></g>' +
+      '<g class="hand hm" style="transform:rotate(' + am + 'deg)"><polygon points="147,168 153,168 151.6,42 148.4,42" fill="#1D5FD6" stroke="#1D5FD6" stroke-width="2.5" stroke-linejoin="round"/></g>' + nums +
+      '<circle cx="150" cy="150" r="9" fill="#FFFFFF" stroke="#0F2747" stroke-width="3"/><circle cx="150" cy="150" r="3.5" fill="#1D5FD6"/></svg>';
   }
   function clockReading(st, k) {
     const br = readBritish(st.h, st.m); const am = readAmerican(st.h, st.m);
@@ -1343,13 +1343,13 @@
   }
   /* ---------- tampilan soal yang hidup: maskot, jalur kemajuan, konfeti ---------- */
   function qMascot(mood, size) {
-    const N = '#1F2340';
+    const N = '#0F2747';
     let eyes; let mouth; let extra = '';
     if (mood === 'happy') {
       eyes = '<path d="M30 47q7-11 14 0M56 47q7-11 14 0" fill="none" stroke="' + N + '" stroke-width="4.5" stroke-linecap="round"/>';
-      mouth = '<path d="M38 59q12 24 24 0z" fill="' + N + '" stroke="' + N + '" stroke-width="3" stroke-linejoin="round"/><path d="M43 69q7 6 14 0" fill="#FF6B4A"/>';
-      extra = '<g class="m-sp"><path class="s1" d="M10 24l2.4 5.6 5.6 2.4-5.6 2.4L10 40l-2.4-5.6L2 32l5.6-2.4z" fill="#FF8FB1" stroke="' + N + '" stroke-width="1.8" stroke-linejoin="round"/>' +
-        '<path class="s2" d="M90 40l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2z" fill="#6155F2" stroke="' + N + '" stroke-width="1.6" stroke-linejoin="round"/></g>';
+      mouth = '<path d="M38 59q12 24 24 0z" fill="' + N + '" stroke="' + N + '" stroke-width="3" stroke-linejoin="round"/><path d="M43 69q7 6 14 0" fill="#FF7A1A"/>';
+      extra = '<g class="m-sp"><path class="s1" d="M10 24l2.4 5.6 5.6 2.4-5.6 2.4L10 40l-2.4-5.6L2 32l5.6-2.4z" fill="#FFB366" stroke="' + N + '" stroke-width="1.8" stroke-linejoin="round"/>' +
+        '<path class="s2" d="M90 40l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2z" fill="#3B7BEA" stroke="' + N + '" stroke-width="1.6" stroke-linejoin="round"/></g>';
     } else if (mood === 'oops') {
       eyes = '<g class="m-eyes"><ellipse cx="37" cy="48" rx="8" ry="9" fill="#fff" stroke="' + N + '" stroke-width="2.5"/><ellipse cx="63" cy="48" rx="8" ry="9" fill="#fff" stroke="' + N + '" stroke-width="2.5"/><circle cx="37" cy="52" r="4" fill="' + N + '"/><circle cx="63" cy="52" r="4" fill="' + N + '"/></g>' +
         '<path d="M28 41l15-6M72 41l-15-6" stroke="' + N + '" stroke-width="3.5" stroke-linecap="round"/>';
@@ -1362,10 +1362,10 @@
     }
     return '<svg viewBox="0 0 100 100" width="' + (size || 92) + '" height="' + (size || 92) + '" focusable="false" aria-hidden="true">' +
       '<ellipse cx="36" cy="93" rx="10" ry="5" fill="#FF8A00" stroke="' + N + '" stroke-width="3"/><ellipse cx="64" cy="93" rx="10" ry="5" fill="#FF8A00" stroke="' + N + '" stroke-width="3"/>' +
-      '<g class="m-body"><ellipse class="m-arm l" cx="15" cy="64" rx="7" ry="11" fill="#FFB300" stroke="' + N + '" stroke-width="3"/><ellipse class="m-arm r" cx="85" cy="64" rx="7" ry="11" fill="#FFB300" stroke="' + N + '" stroke-width="3"/>' +
-      '<ellipse cx="50" cy="60" rx="35" ry="32" fill="#FFC93C" stroke="' + N + '" stroke-width="3.5"/><path d="M23 50q4-14 18-19" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<g class="m-body"><ellipse class="m-arm l" cx="15" cy="64" rx="7" ry="11" fill="#FF8800" stroke="' + N + '" stroke-width="3"/><ellipse class="m-arm r" cx="85" cy="64" rx="7" ry="11" fill="#FF8800" stroke="' + N + '" stroke-width="3"/>' +
+      '<ellipse cx="50" cy="60" rx="35" ry="32" fill="#FFA733" stroke="' + N + '" stroke-width="3.5"/><path d="M23 50q4-14 18-19" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="4.5" stroke-linecap="round"/>' +
       '<circle cx="27" cy="62" r="5.5" fill="#FF9E8A" opacity=".65"/><circle cx="73" cy="62" r="5.5" fill="#FF9E8A" opacity=".65"/>' + eyes + mouth +
-      '<g class="m-cap"><path d="M20 27L50 13l30 14-30 13z" fill="#6155F2" stroke="' + N + '" stroke-width="3" stroke-linejoin="round"/><path d="M80 27v13" stroke="#FFC93C" stroke-width="3.2" stroke-linecap="round"/><circle cx="80" cy="42" r="3" fill="#FFC93C" stroke="' + N + '" stroke-width="1.6"/></g></g>' +
+      '<g class="m-cap"><path d="M20 27L50 13l30 14-30 13z" fill="#3B7BEA" stroke="' + N + '" stroke-width="3" stroke-linejoin="round"/><path d="M80 27v13" stroke="#FFA733" stroke-width="3.2" stroke-linecap="round"/><circle cx="80" cy="42" r="3" fill="#FFA733" stroke="' + N + '" stroke-width="1.6"/></g></g>' +
       extra + '</svg>';
   }
   const QSAY = {
@@ -1401,7 +1401,7 @@
       const box = document.createElement('div');
       box.className = 'qx-burst'; box.setAttribute('aria-hidden', 'true');
       box.style.left = Math.round(x) + 'px'; box.style.top = Math.round(y) + 'px';
-      const cols = ['#FF6B4A', '#FFC93C', '#19B394', '#6155F2', '#FF8FB1', '#4FC3F7'];
+      const cols = ['#FF7A1A', '#FFA733', '#19B394', '#3B7BEA', '#FFB366', '#4FC3F7'];
       let h = '';
       for (let i = 0; i < n; i++) {
         const a = (i / n) * Math.PI * 2 + (i % 3) * 0.35; const dist = 70 + ((i * 37) % 120);
