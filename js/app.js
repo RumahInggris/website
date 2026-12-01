@@ -472,13 +472,12 @@
       : '<div class="feedback wrong" role="status"><h3>Belum tepat.</h3><p>Jawaban yang benar: "I am from Bandung." Kalimat Inggris butuh kata kerja (am), lalu "from" untuk asal.</p></div>');
 
     return header([]) + '<main id="main">' +
-      '<section class="container hero" aria-labelledby="main-title">' +
-        '<div class="hero-text"><span class="chip chip-mint" style="font-size:15px;padding:6px 16px"><span class="dot"></span>Pelajaran 1 gratis, tanpa daftar</span>' +
-        '<h1 id="main-title" tabindex="-1"><span class="hl">Berani</span> ngomong Inggris, mulai dari sini.</h1>' +
-        '<p class="lead">Belajar kosakata dan ekspresi sehari-hari lewat pelajaran pendek. Salah itu wajar. Setiap jawaban punya penjelasan singkat, seperti dikoreksi langsung oleh guru.</p>' +
-        '<div class="btn-row">' + heroBtn + '<button type="button" class="btn" data-scroll="cara">Lihat cara belajar</button></div>' +
-        '<p class="muted" style="font-size:15px">Dibuat oleh Kang Aldo, English tutor di Rumah Inggris.</p></div>' +
-        '<div class="hero-art">' + PORTRAIT + '</div></section>' +
+      '<section class="container hero hero-center" aria-labelledby="main-title">' +
+        '<p class="hero-tag">Belajar bahasa Inggris untuk pemula</p>' +
+        '<h1 id="main-title" tabindex="-1"><span class="hero-acc">Berani</span> ngomong Inggris, <br>mulai dari sini.</h1>' +
+        '<p class="lead">Belajar kosakata dan ekspresi sehari-hari lewat pelajaran pendek. Salah itu wajar, karena setiap jawaban punya penjelasan singkat seperti dikoreksi langsung oleh guru.</p>' +
+        '<div class="btn-row hero-cta">' + heroBtn + '<button type="button" class="hero-link" data-scroll="cara">' + ICON.play(20) + 'Lihat cara belajar</button></div>' +
+        '<p class="hero-note">Pelajaran 1 gratis, langsung belajar tanpa daftar.</p></section>' +
 
       pbSection('<a class="btn btn-primary" href="#pelajaran-salam">Coba pelajaran 1 gratis</a><a class="btn" href="#beli">Beli course</a>') +
 
@@ -2160,7 +2159,7 @@
       if (fl && fl.closest('#main')) { fl.classList.toggle('rev'); return; }
     }
     if (document.body.classList.contains('hide-id') && !e.target.closest('button, a, summary, input, select, textarea, label')) {
-      const it = e.target.closest('.phr li, .ent-ex li, .ent-head, .dlg-line, .bub, .qa, .vt, tbody tr');
+      const it = e.target.closest('.phr li, .ent-ex li, .ent-head, .dlg-line, .bub, .qa, .vt, .tw, tbody tr');
       if (it && it.closest('#main') && !it.closest('.mq, .fc-stage')) { it.classList.toggle('rev'); return; }
     }
     const el = e.target.closest('[data-act]');
