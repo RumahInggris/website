@@ -1,4 +1,4 @@
-/* Yang Penting Inggris - tampilan "ceria dewasa muda" */
+/* pedeinggris - tampilan "ceria dewasa muda" */
 :root {
   --accent: #1D5FD6;
   --navy: #0F2747;
@@ -33,11 +33,31 @@ button { font-family: inherit; cursor: pointer; color: inherit; }
 .muted { color: var(--muted); }
 
 /* header */
-.site-header { max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+.site-header { position: sticky; top: 0; z-index: 40; max-width: none; margin: 0; min-height: 72px; padding: 10px max(24px, calc((100vw - 1280px) / 2 + 32px)); display: flex; align-items: center; gap: 12px 28px; background: rgba(255,253,248,.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(15,39,71,.1); }
 .logo { display: flex; align-items: center; gap: 10px; }
 .logo-mark { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 14px; background: var(--accent); border: 2px solid var(--navy); color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 18px; }
 .logo-text { font-family: var(--font-head); font-weight: 700; font-size: 19px; }
-.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-weight: 700; font-size: 16px; }
+.nav { flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; font-weight: 700; font-size: 16px; }
+.nav-main, .nav-cta { display: flex; align-items: center; gap: 4px 24px; }
+.nav-login { padding: 10px 4px; font-weight: 700; }
+.nav-toggle { display: none; margin-left: auto; width: 46px; height: 46px; padding: 0; border: 1px solid rgba(15,39,71,.16); border-radius: 14px; background: #fff; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.nav-toggle span { display: block; width: 20px; height: 2px; border-radius: 2px; background: var(--navy); transition: transform .2s ease, opacity .2s ease; }
+.site-header.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.site-header.open .nav-toggle span:nth-child(2) { opacity: 0; }
+.site-header.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@media (max-width: 900px) {
+  .site-header { min-height: 64px; padding: 8px 20px; flex-wrap: nowrap; }
+  .nav-toggle { display: flex; }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 20px; background: #fffdf8; border-bottom: 1px solid rgba(15,39,71,.12); box-shadow: 0 18px 30px rgba(15,39,71,.12); max-height: calc(100vh - 64px); overflow-y: auto; }
+  .site-header.open .nav { display: flex; }
+  .nav-main, .nav-cta { flex-direction: column; align-items: stretch; gap: 0; }
+  .nav-main > a, .nav-main > button.linklike { min-height: 52px; display: flex; align-items: center; padding: 0 4px; font-size: 18px; border-bottom: 1px solid rgba(15,39,71,.08); text-align: left; }
+  .nav-cta { margin-top: 14px; gap: 10px; }
+  .nav-cta .btn, .nav-cta .nav-login { min-height: 52px; display: flex; align-items: center; justify-content: center; }
+  .nav-cta .nav-login { border: 1px solid rgba(15,39,71,.18); border-radius: 999px; background: #fff; }
+  .nav-cta.user { flex-direction: row; align-items: center; justify-content: space-between; }
+  .nav-cta.user button.linklike { min-height: 48px; padding: 0 22px; border: 1px solid rgba(15,39,71,.18); border-radius: 999px; background: #fff; }
+}
 .nav a, .nav button.linklike { padding: 10px 4px; background: none; border: 0; font-weight: 700; font-size: 16px; }
 .nav a:hover, .nav button.linklike:hover { text-decoration: underline; }
 
@@ -120,7 +140,7 @@ details.faq p { margin-top: 10px; color: var(--muted); }
 .lesson-main { gap: 28px; }
 @media (min-width: 1180px) {
   .page.lesson { max-width: 1280px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; }
-  .lesson-side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; padding: 4px; margin: -4px; }
+  .lesson-side { position: sticky; top: 88px; max-height: calc(100vh - 104px); overflow-y: auto; padding: 4px; margin: -4px; }
 }
 .page h1 { font-size: clamp(26px, 5vw, 38px); }
 .cols { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
@@ -191,7 +211,7 @@ details.model pre { margin: 10px 0 0; white-space: pre-wrap; font-family: var(--
 
 @media (max-width: 640px) {
   body { font-size: 16px; }
-  .container, .site-header, .page { padding-left: 20px; padding-right: 20px; }
+  .container, .page { padding-left: 20px; padding-right: 20px; }
   .section { padding-top: 48px; padding-bottom: 48px; }
   .hero { padding-bottom: 48px; }
   .card { padding: 20px; }
@@ -247,7 +267,6 @@ body.is-landing {
     radial-gradient(760px 460px at -8% 6%, #FFE7CC 0%, rgba(255,241,204,0) 58%),
     var(--bg);
 }
-body.is-landing .site-header { position: sticky; top: 0; z-index: 30; max-width: none; padding: 14px max(24px, calc((100vw - 1120px) / 2 + 32px)); background: rgba(255,253,248,.84); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(15,39,71,.08); }
 body.is-landing .logo-mark { border: 0; border-radius: 12px; background: linear-gradient(135deg, #3B7BEA, #2F67C8); box-shadow: 0 6px 16px rgba(29,95,214,.35); }
 body.is-landing .nav a, body.is-landing .nav button.linklike { color: var(--muted); font-weight: 600; }
 body.is-landing .nav a:hover, body.is-landing .nav button.linklike:hover { color: var(--navy); text-decoration: none; }
@@ -309,7 +328,6 @@ body.is-landing .cta h2 { letter-spacing: -.02em; }
 @keyframes ypi-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .portrait *, .pbadge { animation: none !important; } }
 @media (max-width: 640px) {
-  body.is-landing .site-header { padding: 12px 20px; }
   body.is-landing .hero { padding-top: 24px; padding-bottom: 56px; }
   .hero-art { max-width: 360px; }
   .pbadge.b1 { right: 0; font-size: 14px; padding: 9px 16px; }
@@ -1521,7 +1539,7 @@ body .card.qx-sum .btn-row { justify-content: center; }
 .qz-tab[aria-selected="true"] { box-shadow: 0 3px 0 var(--navy); background: var(--navy); }
 
 /* bilah kemajuan yang ikut menempel di atas layar */
-.qz-bar { position: sticky; top: 8px; z-index: 20; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding: 10px 16px; background: rgba(255, 253, 245, .95); backdrop-filter: blur(6px); border: 3px solid var(--navy); border-radius: 18px; box-shadow: 0 4px 0 var(--navy); }
+.qz-bar { position: sticky; top: 80px; z-index: 20; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding: 10px 16px; background: rgba(255, 253, 245, .95); backdrop-filter: blur(6px); border: 3px solid var(--navy); border-radius: 18px; box-shadow: 0 4px 0 var(--navy); }
 .qz-bar .qx-track { flex: 1 1 200px; }
 .qz-bar .qx-track i { max-width: 36px; }
 .qx-track i.seen { background: #C2D8FF; }
@@ -1864,3 +1882,5 @@ body .card.qx-sum .qs-ring .score { font-size: 30px; white-space: nowrap; }
   .pb-num { font-size: 64px; right: 10px; bottom: -14px; opacity: .16; }
   .pb-bridge { font-size: 16px; }
 }
+
+html { scroll-padding-top: 88px; }

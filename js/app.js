@@ -1,4 +1,4 @@
-/* Yang Penting Inggris - prototipe lokal.
+/* pedeinggris - prototipe lokal.
    Semua data tersimpan di localStorage browser pada komputer ini. */
 (function () {
   'use strict';
@@ -373,24 +373,27 @@
   }
 
   /* ---------- bagian tampilan umum ---------- */
-  const FOOT = '<footer class="site-footer"><div class="container"><span>Yang Penting Inggris. Dibuat oleh Kang Aldo, English tutor, Rumah Inggris.</span><span>Prototipe lokal: data tersimpan hanya di browser komputer ini.</span></div></footer>';
+  const FOOT = '<footer class="site-footer"><div class="container"><span>pedeinggris. Dibuat oleh Kang Aldo, English tutor, Rumah Inggris.</span><span>Prototipe lokal: data tersimpan hanya di browser komputer ini.</span></div></footer>';
 
   function header(parts) {
     const u = user();
     const onLanding = parts.length === 0;
-    let nav = '';
+    let main = ''; let cta = '';
     if (u) {
-      nav = '<a href="#dashboard">Beranda</a><a href="#kuis">Kuis</a><a href="#laporan">Laporan</a><a href="#data">Data saya</a>' +
-        '<span class="avatar" aria-hidden="true">' + esc((u.name || '?').charAt(0).toUpperCase()) + '</span>' +
+      main = '<a href="#dashboard">Beranda</a><a href="#kuis">Kuis</a><a href="#laporan">Laporan</a><a href="#data">Data saya</a>';
+      cta = '<span class="avatar" aria-hidden="true">' + esc((u.name || '?').charAt(0).toUpperCase()) + '</span>' +
         '<button type="button" class="linklike" data-act="logout">Keluar</button>';
     } else if (onLanding) {
-      nav = '<button type="button" class="linklike" data-scroll="course">Course</button><button type="button" class="linklike" data-scroll="cara">Cara belajar</button><button type="button" class="linklike" data-scroll="harga">Harga</button><button type="button" class="linklike" data-scroll="faq">FAQ</button>' +
-        '<a href="#kuis">Kuis</a><a href="#masuk">Masuk</a><a class="btn btn-yellow btn-small" href="#pelajaran-salam">Mulai gratis</a>';
+      main = '<button type="button" class="linklike" data-scroll="course">Course</button><button type="button" class="linklike" data-scroll="cara">Cara belajar</button><button type="button" class="linklike" data-scroll="harga">Harga</button><button type="button" class="linklike" data-scroll="faq">FAQ</button><a href="#kuis">Kuis</a>';
+      cta = '<a class="nav-login" href="#masuk">Masuk</a><a class="btn btn-yellow btn-small" href="#pelajaran-salam">Mulai gratis</a>';
     } else {
-      nav = '<a href="#beranda">Beranda</a><a href="#kuis">Kuis</a><a href="#data">Data saya</a><a class="btn btn-yellow btn-small" href="#masuk">Masuk</a>';
+      main = '<a href="#beranda">Beranda</a><a href="#kuis">Kuis</a><a href="#data">Data saya</a>';
+      cta = '<a class="btn btn-yellow btn-small" href="#masuk">Masuk</a>';
     }
     return (storageOK ? '' : '<div class="warn" role="alert">Penyimpanan di browser ini tidak tersedia, jadi kemajuan belajarmu tidak akan tersimpan. Coba buka dengan Chrome atau Edge.</div>') +
-      '<header class="site-header"><a class="logo" href="' + (u ? '#dashboard' : '#beranda') + '"><span class="logo-mark" aria-hidden="true">Y</span><span class="logo-text">Yang Penting Inggris</span></a><nav class="nav" aria-label="Menu utama">' + nav + '</nav></header>';
+      '<header class="site-header" id="sitehdr"><a class="logo" href="' + (u ? '#dashboard' : '#beranda') + '"><span class="logo-mark" aria-hidden="true">P</span><span class="logo-text">pedeinggris</span></a>' +
+      '<button type="button" class="nav-toggle" data-act="menu" aria-expanded="false" aria-controls="mainnav" aria-label="Buka menu"><span></span><span></span><span></span></button>' +
+      '<nav class="nav" id="mainnav" aria-label="Menu utama"><div class="nav-main">' + main + '</div><div class="nav-cta' + (u ? ' user' : '') + '">' + cta + '</div></nav></header>';
   }
 
   function accessChip(l) {
@@ -431,7 +434,7 @@
   let demoPick = null;
   const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 7 17 11 24 12 17 13 13 17 12 24 11 17 7 13 0 12 7 11 11 7 12 0Z"></path></svg>';
   const PORTRAIT = '<div class="portrait"><span class="ring" aria-hidden="true"></span><span class="blob" aria-hidden="true"></span>' +
-    '<img src="images/profil.webp" width="760" height="760" alt="Foto tutor pengajar Yang Penting Inggris">' +
+    '<img src="images/profil.webp" width="760" height="760" alt="Foto tutor pengajar pedeinggris">' +
     '<span class="spark s1">' + STAR + '</span><span class="spark s2">' + STAR + '</span>' +
     '<span class="pbadge b1">Let\'s practice!</span>' +
     '<span class="pbadge b2"><span class="pb-ico" aria-hidden="true">' + ICON.check(18) + '</span><span><b>English Tutor</b><small>Rumah Inggris</small></span></span></div>';
@@ -2059,16 +2062,16 @@
     const y = window.scrollY;
     const r = parseRoute();
     const p = r.parts;
-    let html; let title = 'Yang Penting Inggris';
+    let html; let title = 'pedeinggris';
     if (p.length === 0) { html = landing(); }
-    else if (p[0] === 'masuk') { html = authView(r.query); title = 'Masuk | Yang Penting Inggris'; }
-    else if (p[0] === 'dashboard') { if (!user()) { location.replace('#masuk'); return; } html = dashboard(); title = 'Beranda | Yang Penting Inggris'; }
-    else if (p[0] === 'grammar') { if (!user()) { location.replace('#masuk'); return; } html = dashboard('grammar'); title = 'Grammar | Yang Penting Inggris'; }
-    else if (p[0] === 'pelajaran') { html = lessonView(p[1], p[2]); const l = lessonById(p[1]); if (l) title = l.title + ' | Yang Penting Inggris'; }
-    else if (p[0] === 'kuis') { html = kuisView(); title = 'Basic Grammar Quiz | Yang Penting Inggris'; }
-    else if (p[0] === 'laporan') { if (!user()) { location.replace('#masuk'); return; } html = reportView(); title = 'Laporan hasil belajar | Yang Penting Inggris'; }
-    else if (p[0] === 'data') { html = dataView(); title = 'Data saya | Yang Penting Inggris'; }
-    else if (p[0] === 'beli') { html = buyView(); title = 'Beli course | Yang Penting Inggris'; }
+    else if (p[0] === 'masuk') { html = authView(r.query); title = 'Masuk | pedeinggris'; }
+    else if (p[0] === 'dashboard') { if (!user()) { location.replace('#masuk'); return; } html = dashboard(); title = 'Beranda | pedeinggris'; }
+    else if (p[0] === 'grammar') { if (!user()) { location.replace('#masuk'); return; } html = dashboard('grammar'); title = 'Grammar | pedeinggris'; }
+    else if (p[0] === 'pelajaran') { html = lessonView(p[1], p[2]); const l = lessonById(p[1]); if (l) title = l.title + ' | pedeinggris'; }
+    else if (p[0] === 'kuis') { html = kuisView(); title = 'Basic Grammar Quiz | pedeinggris'; }
+    else if (p[0] === 'laporan') { if (!user()) { location.replace('#masuk'); return; } html = reportView(); title = 'Laporan hasil belajar | pedeinggris'; }
+    else if (p[0] === 'data') { html = dataView(); title = 'Data saya | pedeinggris'; }
+    else if (p[0] === 'beli') { html = buyView(); title = 'Beli course | pedeinggris'; }
     else { location.replace('#beranda'); return; }
     if (html === '') return;
     const oldVids = {};
@@ -2133,7 +2136,17 @@
   function goStep(lesson, key) { location.hash = '#pelajaran-' + lesson.id + '-' + key; }
   function markStep(lesson, key) { prog(lesson.id).stepsDone[key] = true; save(); }
 
+  function toggleMenu(force) {
+    const h = document.getElementById('sitehdr'); if (!h) return;
+    const open = typeof force === 'boolean' ? force : !h.classList.contains('open');
+    h.classList.toggle('open', open);
+    const b = h.querySelector('.nav-toggle');
+    if (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu'); }
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggleMenu(false); });
+
   document.addEventListener('click', function (e) {
+    if (e.target.closest('#sitehdr .nav a, #sitehdr .nav [data-scroll]')) toggleMenu(false);
     const sc = e.target.closest('[data-scroll]');
     if (sc) {
       e.preventDefault();
@@ -2228,6 +2241,7 @@
     if (act === 'rdAckNo') { RD.ask = null; rdRender(); return; }
     if (act === 'rdManual') { const i = Number(el.getAttribute('data-i')); const p = prog(P.id); if (!p.apply.reads) p.apply.reads = {}; if (p.apply.reads[i]) delete p.apply.reads[i]; else p.apply.reads[i] = { attempts: 0, best: null, manual: true }; save(); rdRender(); return; }
     if (act === 'rdSlow') { const t = el.getAttribute('data-text'); speakClip(clipSlug(t), prepText(t), el, SLOW_RATE); return; }
+    if (act === 'menu') { toggleMenu(); return; }
     if (act === 'logout') { DB.session = null; save(); P = null; location.hash = '#beranda'; render(); return; }
     if (act === 'export') {
       try {
