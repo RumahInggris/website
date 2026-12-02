@@ -142,7 +142,7 @@
     bar.innerHTML = '<span class="hb-ico" aria-hidden="true">' + (n === all.length ? ICON.check(16) : ICON.sound(16)) + '</span>' +
       '<strong>' + (n === all.length ? 'Semua suara sudah didengar. Mantap!' : 'Suara didengar: ' + n + ' dari ' + all.length) + '</strong>' +
       '<span class="mini" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' +
-      '<span class="legend">Titik kuning = belum diputar, centang hijau = sudah diputar.</span>';
+      '<span class="legend">Titik biru = belum diputar, centang hijau = sudah diputar.</span>';
   }
   function applyHeard() {
     document.querySelectorAll('#main ' + AUDIO_SEL).forEach((el) => { const k = audioKey(el); if (k && played()[k]) showHeard(el); });
@@ -401,7 +401,7 @@
       cta = '<a class="btn btn-yellow btn-small" href="#masuk">Masuk</a>';
     }
     return (storageOK ? '' : '<div class="warn" role="alert">Penyimpanan di browser ini tidak tersedia, jadi kemajuan belajarmu tidak akan tersimpan. Coba buka dengan Chrome atau Edge.</div>') +
-      '<header class="site-header" id="sitehdr"><a class="logo" href="' + (u ? '#dashboard' : '#beranda') + '"><span class="logo-mark" aria-hidden="true">P</span><span class="logo-text">pedeinggris</span></a>' +
+      '<header class="site-header" id="sitehdr"><a class="logo" href="#beranda" aria-label="pedeinggris, ke halaman utama"><span class="logo-mark" aria-hidden="true">P</span><span class="logo-text">pedeinggris</span></a>' +
       '<button type="button" class="nav-toggle" data-act="menu" aria-expanded="false" aria-controls="mainnav" aria-label="Buka menu"><span></span><span></span><span></span></button>' +
       '<nav class="nav" id="mainnav" aria-label="Menu utama"><div class="nav-main">' + main + '</div><div class="nav-cta' + (u ? ' user' : '') + '">' + cta + '</div></nav></header>';
   }
@@ -448,21 +448,38 @@
     '<span class="spark s1">' + STAR + '</span><span class="spark s2">' + STAR + '</span>' +
     '<span class="pbadge b1">Let\'s practice!</span>' +
     '<span class="pbadge b2"><span class="pb-ico" aria-hidden="true">' + ICON.check(18) + '</span><span><b>English Tutor</b><small>Rumah Inggris</small></span></span></div>';
-  /* ---------- Masalah yang umum: tiga kartu ---------- */
+  /* ---------- Masalah yang umum: tiga kartu, bergaya sama dengan kartu ulasan ---------- */
   const PB_ITEMS = [
-    { bg: '#FFE3C4', ac: '#F57C00', q: 'Mau bilang sesuatu, tapi katanya nggak ketemu.', t: 'Kosakata terasa kurang' },
-    { bg: '#D6E6FF', ac: '#1D5FD6', q: 'Sebenarnya tahu jawabannya, tapi malu kalau salah.', t: 'Takut salah ngomong' },
-    { bg: '#FFE3C4', ac: '#F57C00', q: 'Kata-katanya ada, tapi susunannya belum pas.', t: 'Bingung menyusun kalimat' }
+    { q: 'Mau bilang sesuatu, tapi katanya nggak ketemu.', t: 'Kosakata terasa kurang' },
+    { q: 'Sebenarnya tahu jawabannya, tapi malu kalau salah.', t: 'Takut salah ngomong' },
+    { q: 'Kata-katanya ada, tapi susunannya belum pas.', t: 'Bingung menyusun kalimat' }
   ];
   function pbSection(btnHtml) {
-    return '<section id="masalah" class="band" style="background:#fff"><div class="container section"><div class="sec-head"><span class="eyebrow">Masalah yang umum</span><h2>Kamu nggak sendirian kalau merasa begini</h2><p class="muted" style="max-width:640px">Tiga hal yang sering bikin belajar Inggris terasa berat. Pernah merasakan salah satunya?</p></div>' +
-      '<div class="pb">' + PB_ITEMS.map((it, i) =>
-        '<article class="pb-card" style="--bg:' + it.bg + ';--ac:' + it.ac + '"><span class="pb-num" aria-hidden="true">' + (i + 1) + '</span><span class="pb-mark" aria-hidden="true">&ldquo;</span>' +
-        '<p class="pb-q">' + it.q + '</p><h3>' + it.t + '</h3></article>').join('') + '</div>' +
-      '<p class="pb-bridge">Kalau kamu pernah merasa begini, course ini dibuat untukmu.</p>' +
-      '<div class="btn-row" style="margin-top:4px">' + btnHtml + '</div></div></section>';
+    const cards = PB_ITEMS.map((it) => '<li class="testi-card pb-point"><div class="pb-label"><h3>' + it.t + '?</h3></div>' +
+      '<p>' + it.q + '</p></li>').join('');
+    return '<section id="masalah" class="container section testi"><div class="testi-head"><span class="testi-tag">Masalah yang umum</span><h2>Kamu nggak sendirian kalau merasa begini</h2><p class="muted">Tiga hal yang sering bikin belajar Inggris terasa berat. Pernah merasakan salah satunya?</p></div>' +
+      '<ul class="testi-grid">' + cards + '</ul>' +
+      '<p class="testi-more">Kalau kamu pernah merasa begini, course ini dibuat untukmu.</p>' +
+      '<div class="btn-row" style="justify-content:center">' + btnHtml + '</div></section>';
   }
 
+  /* ---------- Cerita peserta: ulasan asli dari Google Maps (dikutip apa adanya, "…" = dipotong) ---------- */
+  const MAPS_URL = 'https://maps.app.goo.gl/gRNWqpW9efqeDVPj7';
+  const TESTI = [
+    ['Meilly Putriano', '…bener bener merasa fun dan juga nyaman belajarnya karna ga bikin terlalu tegang dan terlalu serius banyak bercanda an juga jadi bikin enjoy belajarnya… Coach nya juga ramahh bangett jadi belajarnya juga fun dan enjoyy…', 'https://lh3.googleusercontent.com/a-/ALV-UjXQ6K00IKHuQT2q0xBsNby9ApwuDnyKPpdPgYmh_A7Kn6E5mfFK=w96-h96-p-rp-mo-br100'],
+    ['Fajar Berlian', '…Pengajar profesional, metode belajar interaktif, dan suasana kelas yang nyaman membuat saya cepat percaya diri berbicara bahasa Inggris. Materinya mudah dipahami dan langsung bisa dipraktikkan. …', 'https://lh3.googleusercontent.com/a/ACg8ocIztAdTjHAolTNTx0WLNDomR-YoiRzEd8efwY5kKuZMl5tqMg=w96-h96-p-rp-mo-br100'],
+    ['Mufidah Syakira', '…Disini tuh harganya terjangkau, tutornya seru banget tapi tetep fokus, materinya bisa disesuaikan dengan apa yang kita butuhkan, juga waktunya very fleksibel…', 'https://lh3.googleusercontent.com/a-/ALV-UjXIkEvs1pRe-T_NlwwjeZWwTS9k8dymfTaX6ddnMX-24M_sbVou=w96-h96-p-rp-mo-br100'],
+    ['Naszya kaila Kawilana', '…Tempatnya super nyamaaaan & wangiii. tutornya asikk bgtt haha (Mr. Aldo & Mr. Fauzan helloooo!! 😆). Cara belajarnya asikk dan jadwalnya bisa disesuaikaann jadi bener bener memudahkan 🌟 …', 'https://lh3.googleusercontent.com/a/ACg8ocLqD--LVLGmvRa7IyQLVRpp_oBo3xsHH6pXRUvvfK-HofBIG5k=w96-h96-p-rp-mo-br100'],
+    ['Luthfiyyah Rulaa Jembaran', '…selama belajar enjoy, seru, asik dan mudah dipahami, bener2 dijelasin sampe paham.. rekomen banget buat kalian yang lagi cari kursus les bahasa inggris🤩👌 …', 'https://lh3.googleusercontent.com/a/ACg8ocLsOz9e3SH-DtrLDCkJxk2fTAAGYNDlo10hvnpPcs33FzMyGA=w96-h96-p-rp-mo-br100']
+  ];
+  function testiSection() {
+    const cards = TESTI.map((t) => '<li class="testi-card"><span class="testi-q" aria-hidden="true">“</span><p>' + esc(t[1]) + '</p>' +
+      '<div class="testi-who"><span class="testi-ava" aria-hidden="true">' + esc(t[0].charAt(0)) + '<img src="' + t[2] + '" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span><b>' + esc(t[0]) + '</b><small><span class="testi-stars" role="img" aria-label="5 dari 5 bintang">★★★★★</span> Ulasan Google</small></span></div></li>').join('');
+    return '<section id="cerita" class="container section testi"><div class="testi-head"><span class="testi-tag">Kata mereka</span><h2>Cerita mereka yang sudah mengikuti kelas ini</h2><p class="muted">Dikutip dari ulasan peserta kelas di Google Maps.</p></div>' +
+      '<div class="testi-wrap"><button type="button" class="testi-nav prev" data-act="testi" data-dir="-1" aria-label="Ulasan sebelumnya">‹</button><ul class="testi-track" tabindex="0" aria-label="Daftar ulasan">' + cards + '</ul>' +
+      '<button type="button" class="testi-nav next" data-act="testi" data-dir="1" aria-label="Ulasan berikutnya">›</button></div>' +
+      '<p class="testi-more"><a href="' + MAPS_URL + '" target="_blank" rel="noopener noreferrer">Lihat semua ulasan di Google Maps</a></p></section>';
+  }
   function landing() {
     const u = user();
     const heroBtn = u
@@ -506,6 +523,8 @@
       '<section class="container section" style="flex-direction:row;flex-wrap:wrap;align-items:center;gap:40px 56px"><div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:14px"><span class="eyebrow">Koreksi langsung</span><h2>Salah? Langsung dijelaskan.</h2><p class="muted">Tiap jawaban salah punya penjelasan singkat yang meniru cara Kang Aldo mengoreksi di kelas. Kamu bisa salah sebanyak yang kamu mau, tanpa ada yang melihat. Coba contoh di sebelah.</p></div>' +
         '<div class="card card-shadow demo stack" style="flex:1 1 380px"><p class="q-label">Perbaiki kalimat ini</p><p class="q-text" style="font-size:24px">I am come from Bandung.</p><div class="opts">' + demo + '</div>' + demoFb + '</div></section>' +
 
+      testiSection() +
+
       '<section id="harga" class="band" style="background:var(--cream)"><div class="container section"><div class="sec-head"><span class="eyebrow">Harga</span><h2>Mulai gratis, lanjut kalau cocok</h2></div><div class="price-grid">' +
         '<div class="price-card"><h3 style="font-size:22px">Gratis</h3><p class="price">Rp0</p><ul><li>Pelajaran 1 tanpa akun</li><li>Pelajaran 2, 3, dan 7 dengan akun gratis</li><li>Latihan dengan koreksi instan</li></ul><a class="btn" href="#pelajaran-salam">Mulai gratis</a></div>' +
         '<div class="price-card card-shadow"><h3 style="font-size:22px">Course ' + esc(COURSE.title) + '</h3><p class="price">' + PLACEHOLDER_PRICE + '</p><ul><li>Semua pelajaran di course, sekali bayar</li><li>Latihan dan kuis di setiap pelajaran</li><li>Akses selama ' + PLACEHOLDER_DURATION + '</li></ul><a class="btn btn-primary" href="#beli">Beli course</a></div>' +
@@ -526,28 +545,28 @@
   /* ---------- Cara belajar: tur lima langkah yang bergerak ---------- */
   const CB = { i: 0, hold: false, io: null };
   const CB_STEPS = [
-    ['Pelajari', 'Dengar ekspresi kunci dalam situasi nyata.', '#FFA733', '#0F2747'],
+    ['Pelajari', 'Dengar ekspresi kunci dalam situasi nyata.', '#4585ED', '#0F2747'],
     ['Pahami', 'Penjelasan singkat dalam bahasa Indonesia.', '#3B7BEA', '#fff'],
-    ['Latihan', 'Jawab soal dan dapat koreksi langsung.', '#FF7A1A', '#0F2747'],
+    ['Latihan', 'Jawab soal dan dapat koreksi langsung.', '#2F77EA', '#0F2747'],
     ['Praktikkan', 'Baca kalimat dengan suara dan dapat koreksi.', '#1D5FD6', '#fff'],
     ['Ulas', 'Kuis singkat untuk mengecek.', '#0F2747', '#fff']
   ];
   function cbStar(cx, cy, R, d) {
     let p = '';
     for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5; const rr = k % 2 ? R * 0.45 : R; p += (k ? 'L' : 'M') + (cx + Math.cos(a) * rr).toFixed(1) + ' ' + (cy + Math.sin(a) * rr).toFixed(1); }
-    return '<path class="c5-star" style="--d:' + d + 's" d="' + p + 'Z" fill="#FFA733" stroke="#0F2747" stroke-width="2.5" stroke-linejoin="round"/>';
+    return '<path class="c5-star" style="--d:' + d + 's" d="' + p + 'Z" fill="#4585ED" stroke="#0F2747" stroke-width="2.5" stroke-linejoin="round"/>';
   }
   function cbScene(k) {
     const N = '#0F2747';
     const head = '<svg viewBox="0 0 480 360" focusable="false" aria-hidden="true">' +
       '<g class="cb-dec"><circle cx="18" cy="22" r="6" fill="#fff" opacity=".7"/><circle cx="462" cy="342" r="8" fill="#fff" opacity=".55"/><path d="M452 20v14M445 27h14" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></g>';
-    const pill = (x, y, w, t) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="26" rx="13" fill="#FFEBD2" stroke="' + N + '" stroke-width="2"/><text x="' + (x + w / 2) + '" y="' + (y + 18) + '" text-anchor="middle" font-size="13.5" font-weight="700" fill="' + N + '">' + t + '</text>';
+    const pill = (x, y, w, t) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="26" rx="13" fill="#D2E3FF" stroke="' + N + '" stroke-width="2"/><text x="' + (x + w / 2) + '" y="' + (y + 18) + '" text-anchor="middle" font-size="13.5" font-weight="700" fill="' + N + '">' + t + '</text>';
     const card = (y, h) => '<rect x="34" y="' + y + '" width="412" height="' + h + '" rx="26" fill="#fff" stroke="' + N + '" stroke-width="3.5"/>';
     if (k === 0) {
       return head + '<g class="k-pop" style="--d:.05s">' + card(40, 200) + pill(56, 58, 104, 'Di stasiun') + '</g>' +
-        '<rect class="k-wipe" style="--d:.9s;--t:.8s" x="52" y="100" width="252" height="46" rx="10" fill="#FFD9A8"/>' +
+        '<rect class="k-wipe" style="--d:.9s;--t:.8s" x="52" y="100" width="252" height="46" rx="10" fill="#B0CBF7"/>' +
         '<text class="k-in" style="--d:.6s" x="64" y="136" font-size="36" font-weight="700" fill="' + N + '">Excuse me,</text>' +
-        '<rect class="k-wipe" style="--d:1.9s;--t:1.3s" x="52" y="158" width="340" height="40" rx="10" fill="#FFD9A8"/>' +
+        '<rect class="k-wipe" style="--d:1.9s;--t:1.3s" x="52" y="158" width="340" height="40" rx="10" fill="#B0CBF7"/>' +
         '<text class="k-in" style="--d:1.6s" x="64" y="188" font-size="27" font-weight="700" fill="' + N + '">Where is the station?</text>' +
         '<text class="k-up" style="--d:3.3s" x="64" y="224" font-size="17" font-weight="600" fill="#4A5F7F">Permisi, stasiunnya di mana?</text>' +
         '<g class="c1-spk"><circle class="c1-ring" style="--d:0s" cx="402" cy="104" r="27" fill="none" stroke="#1D5FD6" stroke-width="3"/><circle class="c1-ring" style="--d:.9s" cx="402" cy="104" r="27" fill="none" stroke="#1D5FD6" stroke-width="3"/>' +
@@ -559,25 +578,25 @@
       const chip = (x, w, f, s, t, tc, fs) => '<rect x="' + x + '" y="142" width="' + w + '" height="50" rx="14" fill="' + f + '" stroke="' + s + '" stroke-width="3"/><text x="' + (x + w / 2) + '" y="' + (142 + 34) + '" text-anchor="middle" font-size="' + fs + '" font-weight="700" fill="' + tc + '">' + t + '</text>';
       const lab = (x, t, c, d) => '<text class="k-in" style="--d:' + d + 's" x="' + x + '" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="' + c + '">' + t + '</text>';
       return head + '<g class="k-pop" style="--d:.05s">' + card(40, 250) + pill(56, 58, 118, 'Pola kalimat') + '</g>' +
-        '<g class="c2-bulb"><circle class="c2-glow" cx="392" cy="82" r="30" fill="#FFD9A8"/><g class="c2-rays" fill="none" stroke="' + N + '" stroke-width="3" stroke-linecap="round"><path d="M392 48v7M365 60l5 5M419 60l-5 5M358 84h7M426 84h-7"/></g>' +
-        '<path d="M392 67a15 15 0 0 0-8 27v6h16v-6a15 15 0 0 0-8-27z" fill="#FFA733" stroke="' + N + '" stroke-width="3" stroke-linejoin="round"/><path d="M386 106h12" stroke="' + N + '" stroke-width="3" stroke-linecap="round"/></g>' +
+        '<g class="c2-bulb"><circle class="c2-glow" cx="392" cy="82" r="30" fill="#B0CBF7"/><g class="c2-rays" fill="none" stroke="' + N + '" stroke-width="3" stroke-linecap="round"><path d="M392 48v7M365 60l5 5M419 60l-5 5M358 84h7M426 84h-7"/></g>' +
+        '<path d="M392 67a15 15 0 0 0-8 27v6h16v-6a15 15 0 0 0-8-27z" fill="#4585ED" stroke="' + N + '" stroke-width="3" stroke-linejoin="round"/><path d="M386 106h12" stroke="' + N + '" stroke-width="3" stroke-linecap="round"/></g>' +
         '<g class="k-pop" style="--d:.8s">' + chip(60, 56, '#DCEBFF', '#3B82F6', 'I', '#1D4ED8', 28) + '</g>' + lab(88, 'siapa', '#1D4ED8', 1.1) +
         '<g class="k-pop" style="--d:1.6s">' + chip(128, 84, '#DDE9FF', '#4D8EFF', 'am', '#2B6DE0', 28) + '</g>' + lab(170, 'kata kerja', '#2B6DE0', 1.9) +
         '<g class="k-pop" style="--d:2.4s">' + chip(224, 170, '#D8F5EA', '#19B394', 'a teacher', '#0B7A63', 24) + '</g>' + lab(309, 'pekerjaan', '#0B7A63', 2.7) +
         '<path class="k-in" style="--d:3.2s" d="M240 200v20M231 213l9 9 9-9" fill="none" stroke="' + N + '" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<g class="k-up" style="--d:3.4s"><rect x="62" y="232" width="356" height="42" rx="21" fill="#FFF4E8" stroke="' + N + '" stroke-width="2.5"/><text x="240" y="260" text-anchor="middle" font-size="21" font-weight="700"><tspan fill="#1D4ED8">Saya </tspan><tspan fill="#2B6DE0">adalah </tspan><tspan fill="#0B7A63">seorang guru.</tspan></text></g>' +
+        '<g class="k-up" style="--d:3.4s"><rect x="62" y="232" width="356" height="42" rx="21" fill="#E8F1FF" stroke="' + N + '" stroke-width="2.5"/><text x="240" y="260" text-anchor="middle" font-size="21" font-weight="700"><tspan fill="#1D4ED8">Saya </tspan><tspan fill="#2B6DE0">adalah </tspan><tspan fill="#0B7A63">seorang guru.</tspan></text></g>' +
         '<text class="k-in" style="--d:4.2s" x="240" y="330" text-anchor="middle" font-size="16" font-weight="700" fill="' + N + '">Pola kalimat yang tinggal diganti isinya</text></svg>';
     }
     if (k === 2) {
       const row = (y, l, w, cls) => '<g class="' + cls + '"><rect x="60" y="' + y + '" width="360" height="46" rx="14" fill="#fff" stroke="' + N + '" stroke-width="2.5"/>' +
-        (cls === 'c3-a' ? '<rect class="c3-bad" x="60" y="' + y + '" width="360" height="46" rx="14" fill="#FFE8D4" stroke="#E5532F" stroke-width="3"/>' : '') +
+        (cls === 'c3-a' ? '<rect class="c3-bad" x="60" y="' + y + '" width="360" height="46" rx="14" fill="#D4E4FF" stroke="#E5532F" stroke-width="3"/>' : '') +
         (cls === 'c3-b' ? '<rect class="c3-ok" x="60" y="' + y + '" width="360" height="46" rx="14" fill="#D8F5EA" stroke="#19B394" stroke-width="3"/>' : '') +
         '<circle cx="86" cy="' + (y + 23) + '" r="14" fill="#F0F6FF" stroke="' + N + '" stroke-width="2"/><text x="86" y="' + (y + 29) + '" text-anchor="middle" font-size="15" font-weight="700" fill="' + N + '">' + l + '</text>' +
         '<text x="116" y="' + (y + 31) + '" font-size="22" font-weight="700" fill="' + N + '">' + w + '</text>' +
         (cls === 'c3-a' ? '<text class="c3-badt" x="404" y="' + (y + 29) + '" text-anchor="end" font-size="14" font-weight="700" fill="#C2381A">Belum tepat</text>' : '') +
         (cls === 'c3-b' ? '<g class="c3-okt"><text x="368" y="' + (y + 29) + '" text-anchor="end" font-size="14" font-weight="700" fill="#0B7A63">Tepat!</text><circle cx="388" cy="' + (y + 23) + '" r="12" fill="#19B394" stroke="' + N + '" stroke-width="2"/><path d="M382 ' + (y + 23) + 'l4.5 4.5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>' : '') + '</g>';
       let conf = '';
-      const cc = ['#FF7A1A', '#FFA733', '#19B394', '#3B7BEA', '#FFB366'];
+      const cc = ['#2F77EA', '#4585ED', '#19B394', '#3B7BEA', '#74A4F1'];
       for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2; conf += '<circle class="c3-cf" cx="388" cy="213" r="' + (i % 2 ? 4 : 3) + '" fill="' + cc[i % 5] + '" style="--x:' + Math.round(Math.cos(a) * 46) + 'px;--y:' + Math.round(Math.sin(a) * 34 - 6) + 'px"/>'; }
       return head + '<g class="k-pop" style="--d:.05s">' + card(30, 300) + pill(56, 46, 72, 'Soal 1') + '</g>' +
         '<text class="k-in" style="--d:.4s" x="240" y="112" text-anchor="middle" font-size="30" font-weight="700" fill="' + N + '">I ____ a teacher.</text>' +
@@ -596,10 +615,10 @@
         '<text class="k-in" style="--d:.4s" x="240" y="118" text-anchor="middle" font-size="32" font-weight="700" fill="' + N + '"><tspan class="c4-w a">I </tspan><tspan class="c4-w b">am </tspan><tspan class="c4-w c">a </tspan><tspan class="c4-w d">teacher.</tspan></text>' +
         bars + '<circle class="c4-ring" style="--d:0s" cx="240" cy="206" r="36" fill="none" stroke="#1D5FD6" stroke-width="3"/><circle class="c4-ring" style="--d:.8s" cx="240" cy="206" r="36" fill="none" stroke="#1D5FD6" stroke-width="3"/>' +
         '<g class="c4-mic"><circle cx="240" cy="206" r="36" fill="#1D5FD6" stroke="' + N + '" stroke-width="3.5"/><rect x="231" y="189" width="18" height="30" rx="9" fill="#fff"/><path d="M224 208v3a16 16 0 0 0 32 0v-3M240 227v8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>' +
-        '<g class="c4-res"><rect x="86" y="266" width="308" height="42" rx="21" fill="#FFE8D4" stroke="#E5532F" stroke-width="3"/><text x="240" y="293" text-anchor="middle" font-size="16" font-weight="700" fill="#B8391C">Hampir! Ulangi kata: teacher</text></g></svg>';
+        '<g class="c4-res"><rect x="86" y="266" width="308" height="42" rx="21" fill="#D4E4FF" stroke="#E5532F" stroke-width="3"/><text x="240" y="293" text-anchor="middle" font-size="16" font-weight="700" fill="#B8391C">Hampir! Ulangi kata: teacher</text></g></svg>';
     }
     let cf = '';
-    const cols = ['#FF7A1A', '#FFA733', '#19B394', '#86B2FF', '#FFB366', '#4FC3F7'];
+    const cols = ['#2F77EA', '#4585ED', '#19B394', '#86B2FF', '#74A4F1', '#4FC3F7'];
     for (let i = 0; i < 16; i++) cf += '<rect class="c5-cf" x="' + (24 + ((i * 59) % 440)) + '" y="-20" width="' + (i % 3 ? 8 : 6) + '" height="' + (i % 3 ? 12 : 6) + '" rx="2" fill="' + cols[i % 6] + '" style="--d:' + (2.2 + (i % 8) * 0.28).toFixed(2) + 's;--s:' + (2.6 + (i % 5) * 0.35).toFixed(2) + 's;--r:' + ((i * 97) % 540 - 270) + 'deg"/>';
     return head + '<g class="k-pop" style="--d:.05s">' + card(30, 300) + pill(56, 46, 110, 'Kuis singkat') + '</g>' +
       '<circle cx="160" cy="176" r="64" fill="none" stroke="#EEF0FA" stroke-width="16"/>' +
@@ -817,7 +836,7 @@
     return st.only ? base.filter((i) => kn.indexOf(i) < 0) : base;
   }
   /* animasi kecil (tampak dari atas) untuk kata arah di kartu hafalan: mobil atau orang bergerak */
-  const MV = { navy: '#0F2747', acc: '#1D5FD6', road: '#CFD3E6', route: '#FF7A1A', sun: '#FFA733', mint: '#DDF6EF' };
+  const MV = { navy: '#0F2747', acc: '#1D5FD6', road: '#CFD3E6', route: '#2F77EA', sun: '#4585ED', mint: '#DDF6EF' };
   function mvCar(brake) {
     const bl = brake ? ' class="mv-brake" style="animation-duration:' + brake + 's"' : '';
     return '<rect x="-16" y="-9" width="32" height="18" rx="6" fill="' + MV.acc + '" stroke="' + MV.navy + '" stroke-width="2"/>' +
@@ -827,7 +846,7 @@
       '<rect x="-17" y="-7.5" width="3.5" height="4.5" rx="1" fill="#FF3B30"' + (brake ? bl : ' opacity=".55"') + '/><rect x="-17" y="3" width="3.5" height="4.5" rx="1" fill="#FF3B30"' + (brake ? bl : ' opacity=".55"') + '/>';
   }
   function mvPerson() {
-    return '<ellipse cx="0" cy="0" rx="4.5" ry="9" fill="' + MV.route + '" stroke="' + MV.navy + '" stroke-width="2"/><circle cx="1" cy="0" r="4.6" fill="#FFD9BF" stroke="' + MV.navy + '" stroke-width="2"/>';
+    return '<ellipse cx="0" cy="0" rx="4.5" ry="9" fill="' + MV.route + '" stroke="' + MV.navy + '" stroke-width="2"/><circle cx="1" cy="0" r="4.6" fill="#BFD8FF" stroke="' + MV.navy + '" stroke-width="2"/>';
   }
   /* gerak mengikuti jalur: keyframes CSS dihitung dari bentuk jalur (posisi + arah hadap), berhenti sebentar di ujung supaya ulangan tidak meloncat */
   const MV_KF = {};
@@ -1423,8 +1442,8 @@
     let eyes; let mouth; let extra = '';
     if (mood === 'happy') {
       eyes = '<path d="M30 47q7-11 14 0M56 47q7-11 14 0" fill="none" stroke="' + N + '" stroke-width="4.5" stroke-linecap="round"/>';
-      mouth = '<path d="M38 59q12 24 24 0z" fill="' + N + '" stroke="' + N + '" stroke-width="3" stroke-linejoin="round"/><path d="M43 69q7 6 14 0" fill="#FF7A1A"/>';
-      extra = '<g class="m-sp"><path class="s1" d="M10 24l2.4 5.6 5.6 2.4-5.6 2.4L10 40l-2.4-5.6L2 32l5.6-2.4z" fill="#FFB366" stroke="' + N + '" stroke-width="1.8" stroke-linejoin="round"/>' +
+      mouth = '<path d="M38 59q12 24 24 0z" fill="' + N + '" stroke="' + N + '" stroke-width="3" stroke-linejoin="round"/><path d="M43 69q7 6 14 0" fill="#2F77EA"/>';
+      extra = '<g class="m-sp"><path class="s1" d="M10 24l2.4 5.6 5.6 2.4-5.6 2.4L10 40l-2.4-5.6L2 32l5.6-2.4z" fill="#74A4F1" stroke="' + N + '" stroke-width="1.8" stroke-linejoin="round"/>' +
         '<path class="s2" d="M90 40l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2z" fill="#3B7BEA" stroke="' + N + '" stroke-width="1.6" stroke-linejoin="round"/></g>';
     } else if (mood === 'oops') {
       eyes = '<g class="m-eyes"><ellipse cx="37" cy="48" rx="8" ry="9" fill="#fff" stroke="' + N + '" stroke-width="2.5"/><ellipse cx="63" cy="48" rx="8" ry="9" fill="#fff" stroke="' + N + '" stroke-width="2.5"/><circle cx="37" cy="52" r="4" fill="' + N + '"/><circle cx="63" cy="52" r="4" fill="' + N + '"/></g>' +
@@ -1437,11 +1456,11 @@
       extra = '<g class="m-q"><circle cx="86" cy="22" r="11" fill="#fff" stroke="' + N + '" stroke-width="2.5"/><text x="86" y="27.5" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-weight="800" font-size="15" fill="' + N + '">?</text></g>';
     }
     return '<svg viewBox="0 0 100 100" width="' + (size || 92) + '" height="' + (size || 92) + '" focusable="false" aria-hidden="true">' +
-      '<ellipse cx="36" cy="93" rx="10" ry="5" fill="#FF8A00" stroke="' + N + '" stroke-width="3"/><ellipse cx="64" cy="93" rx="10" ry="5" fill="#FF8A00" stroke="' + N + '" stroke-width="3"/>' +
-      '<g class="m-body"><ellipse class="m-arm l" cx="15" cy="64" rx="7" ry="11" fill="#FF8800" stroke="' + N + '" stroke-width="3"/><ellipse class="m-arm r" cx="85" cy="64" rx="7" ry="11" fill="#FF8800" stroke="' + N + '" stroke-width="3"/>' +
-      '<ellipse cx="50" cy="60" rx="35" ry="32" fill="#FFA733" stroke="' + N + '" stroke-width="3.5"/><path d="M23 50q4-14 18-19" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<ellipse cx="36" cy="93" rx="10" ry="5" fill="#1767E8" stroke="' + N + '" stroke-width="3"/><ellipse cx="64" cy="93" rx="10" ry="5" fill="#1767E8" stroke="' + N + '" stroke-width="3"/>' +
+      '<g class="m-body"><ellipse class="m-arm l" cx="15" cy="64" rx="7" ry="11" fill="#1767E8" stroke="' + N + '" stroke-width="3"/><ellipse class="m-arm r" cx="85" cy="64" rx="7" ry="11" fill="#1767E8" stroke="' + N + '" stroke-width="3"/>' +
+      '<ellipse cx="50" cy="60" rx="35" ry="32" fill="#4585ED" stroke="' + N + '" stroke-width="3.5"/><path d="M23 50q4-14 18-19" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="4.5" stroke-linecap="round"/>' +
       '<circle cx="27" cy="62" r="5.5" fill="#FF9E8A" opacity=".65"/><circle cx="73" cy="62" r="5.5" fill="#FF9E8A" opacity=".65"/>' + eyes + mouth +
-      '<g class="m-cap"><path d="M20 27L50 13l30 14-30 13z" fill="#3B7BEA" stroke="' + N + '" stroke-width="3" stroke-linejoin="round"/><path d="M80 27v13" stroke="#FFA733" stroke-width="3.2" stroke-linecap="round"/><circle cx="80" cy="42" r="3" fill="#FFA733" stroke="' + N + '" stroke-width="1.6"/></g></g>' +
+      '<g class="m-cap"><path d="M20 27L50 13l30 14-30 13z" fill="#3B7BEA" stroke="' + N + '" stroke-width="3" stroke-linejoin="round"/><path d="M80 27v13" stroke="#4585ED" stroke-width="3.2" stroke-linecap="round"/><circle cx="80" cy="42" r="3" fill="#4585ED" stroke="' + N + '" stroke-width="1.6"/></g></g>' +
       extra + '</svg>';
   }
   const QSAY = {
@@ -1477,7 +1496,7 @@
       const box = document.createElement('div');
       box.className = 'qx-burst'; box.setAttribute('aria-hidden', 'true');
       box.style.left = Math.round(x) + 'px'; box.style.top = Math.round(y) + 'px';
-      const cols = ['#FF7A1A', '#FFA733', '#19B394', '#3B7BEA', '#FFB366', '#4FC3F7'];
+      const cols = ['#2F77EA', '#4585ED', '#19B394', '#3B7BEA', '#74A4F1', '#4FC3F7'];
       let h = '';
       for (let i = 0; i < n; i++) {
         const a = (i / n) * Math.PI * 2 + (i % 3) * 0.35; const dist = 70 + ((i * 37) % 120);
@@ -2241,6 +2260,11 @@
       return;
     }
     if (e.target.closest('#sitehdr .nav a, #sitehdr .nav [data-scroll]')) toggleMenu(false);
+    /* logo: kalau sudah di halaman utama, alamatnya tidak berubah, jadi gulir sendiri ke atas */
+    if (e.target.closest('#sitehdr a.logo')) {
+      toggleMenu(false);
+      if (!parseRoute().parts.length) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    }
     const sc = e.target.closest('[data-scroll]');
     if (sc) {
       e.preventDefault();
@@ -2260,6 +2284,7 @@
     const el = e.target.closest('[data-act]');
     if (!el) return;
     const act = el.getAttribute('data-act');
+    if (act === 'testi') { const tr = document.querySelector('.testi-track'); const c = tr && tr.querySelector('.testi-card'); if (c) { const step = c.getBoundingClientRect().width + 20; const d = Number(el.getAttribute('data-dir')); const max = tr.scrollWidth - tr.clientWidth; let x = tr.scrollLeft + d * step; if (d > 0 && tr.scrollLeft >= max - 4) x = 0; else if (d < 0 && tr.scrollLeft <= 4) x = max; tr.scrollTo({ left: x, behavior: 'smooth' }); } return; }
     if (act === 'say') { const fl = el.closest('.ent-ex li.flip'); if (fl) fl.classList.add('rev'); speakText(el.getAttribute('data-text'), el); return; }
     if (act === 'spellx') { speakSpell(el.getAttribute('data-w'), el); return; }
     if (act === 'spellslow') { speakSpell(el.getAttribute('data-w'), el, SLOW_RATE); return; }
