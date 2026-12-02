@@ -375,19 +375,29 @@
   /* ---------- bagian tampilan umum ---------- */
   const FOOT = '<footer class="site-footer"><div class="container"><span>pedeinggris. Dibuat oleh Kang Aldo, English tutor, Rumah Inggris.</span><span>Prototipe lokal: data tersimpan hanya di browser komputer ini.</span></div></footer>';
 
+  /* menu "Program": pilihan Pede Speaking dan Pede Grammar */
+  function progMenu(u) {
+    const chev = '<svg class="dd-ch" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    return '<div class="nav-dd"><button type="button" class="linklike nav-dd-btn" data-act="ddToggle" aria-expanded="false" aria-haspopup="true">Program' + chev + '</button>' +
+      '<div class="nav-dd-menu">' +
+        '<a href="' + (u ? '#dashboard' : '#pelajaran-salam') + '"><strong>Pede Speaking</strong><span>Berani ngomong Inggris sehari-hari</span></a>' +
+        '<a href="#grammar"><strong>Pede Grammar</strong><span>Tenses dan kalimat, dijelaskan runtut</span></a>' +
+      '</div></div>';
+  }
+
   function header(parts) {
     const u = user();
     const onLanding = parts.length === 0;
     let main = ''; let cta = '';
     if (u) {
-      main = '<a href="#dashboard">Beranda</a><a href="#kuis">Kuis</a><a href="#laporan">Laporan</a><a href="#data">Data saya</a>';
+      main = progMenu(u) + '<a href="#dashboard">Beranda</a><a href="#kuis">Kuis</a><a href="#laporan">Laporan</a><a href="#data">Data saya</a>';
       cta = '<span class="avatar" aria-hidden="true">' + esc((u.name || '?').charAt(0).toUpperCase()) + '</span>' +
         '<button type="button" class="linklike" data-act="logout">Keluar</button>';
     } else if (onLanding) {
-      main = '<button type="button" class="linklike" data-scroll="course">Course</button><button type="button" class="linklike" data-scroll="cara">Cara belajar</button><button type="button" class="linklike" data-scroll="harga">Harga</button><button type="button" class="linklike" data-scroll="faq">FAQ</button><a href="#kuis">Kuis</a>';
+      main = progMenu(u) + '<button type="button" class="linklike" data-scroll="cara">Cara belajar</button><button type="button" class="linklike" data-scroll="harga">Harga</button><button type="button" class="linklike" data-scroll="faq">FAQ</button><a href="#kuis">Kuis</a>';
       cta = '<a class="nav-login" href="#masuk">Masuk</a><a class="btn btn-yellow btn-small" href="#pelajaran-salam">Mulai gratis</a>';
     } else {
-      main = '<a href="#beranda">Beranda</a><a href="#kuis">Kuis</a><a href="#data">Data saya</a>';
+      main = progMenu(u) + '<a href="#beranda">Beranda</a><a href="#kuis">Kuis</a><a href="#data">Data saya</a>';
       cta = '<a class="btn btn-yellow btn-small" href="#masuk">Masuk</a>';
     }
     return (storageOK ? '' : '<div class="warn" role="alert">Penyimpanan di browser ini tidak tersedia, jadi kemajuan belajarmu tidak akan tersimpan. Coba buka dengan Chrome atau Edge.</div>') +
@@ -483,7 +493,15 @@
 
       cbSection(heroBtn) +
 
-      '<section id="course" class="band" style="background:var(--lav-light)"><div class="container section"><div class="sec-head"><span class="eyebrow">Mulai dari sini</span><h2>Course pertama: ' + esc(COURSE.title) + '</h2><p class="muted" style="margin-top:10px;max-width:640px">' + LESSONS.length + ' pelajaran untuk level ' + esc(COURSE.level) + '. Coba pelajaran 1 gratis untuk merasakan cara belajarnya.</p></div><div class="btn-row"><a class="btn btn-primary" href="#pelajaran-salam">Coba pelajaran 1 gratis</a><a class="btn" href="#beli">Beli course</a></div></div></section>' +
+      '<section id="program" class="band" style="background:var(--lav-light)"><div class="container section"><div class="sec-head"><span class="eyebrow">Program</span><h2>Pilih program belajarmu</h2><p class="muted" style="margin-top:10px;max-width:640px">Dua program dengan satu tujuan: berani memakai bahasa Inggris. Mulai dari yang paling kamu butuhkan, dan boleh ambil dua-duanya.</p></div>' +
+        '<div class="price-grid prog-grid">' +
+          '<div class="price-card card-shadow"><span class="chip chip-mint prog-chip">' + esc(COURSE.level) + '</span><h3 style="font-size:26px">Pede Speaking</h3><p class="muted">Berani ngomong Inggris lewat pelajaran pendek: kosakata dan ekspresi sehari-hari, lengkap dengan koreksi langsung.</p>' +
+            '<ul><li>' + LESSONS.length + ' pelajaran, sekitar 10 menit per pelajaran</li><li>Latihan dengan penjelasan di setiap jawaban</li><li>Pelajaran 1 gratis, tanpa akun</li></ul>' +
+            '<div class="btn-row">' + (u ? '<a class="btn btn-primary" href="#dashboard">Lanjutkan belajar</a>' : '<a class="btn btn-primary" href="#pelajaran-salam">Coba pelajaran 1 gratis</a>') + '<a class="btn" href="#beli">Beli course</a></div></div>' +
+          '<div class="price-card"><span class="chip chip-lav prog-chip">' + esc(GRAMMAR.level) + '</span><h3 style="font-size:26px">Pede Grammar</h3><p class="muted">Paham aturan kalimat Inggris langkah demi langkah, dari kapan dipakai sampai rumus dan kesalahan umumnya.</p>' +
+            '<ul><li>Tenses dijelaskan runtut, dengan rumus berwarna dan contoh</li><li>Latihan, kuis, dan video penjelasan</li><li>Gratis dengan akun</li></ul>' +
+            '<div class="btn-row"><a class="btn btn-primary" href="#grammar">' + (u ? 'Buka Pede Grammar' : 'Mulai Pede Grammar') + '</a></div></div>' +
+        '</div></div></section>' +
 
       '<section class="container section" style="flex-direction:row;flex-wrap:wrap;align-items:center;gap:40px 56px"><div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:14px"><span class="eyebrow">Koreksi langsung</span><h2>Salah? Langsung dijelaskan.</h2><p class="muted">Tiap jawaban salah punya penjelasan singkat yang meniru cara Kang Aldo mengoreksi di kelas. Kamu bisa salah sebanyak yang kamu mau, tanpa ada yang melihat. Coba contoh di sebelah.</p></div>' +
         '<div class="card card-shadow demo stack" style="flex:1 1 380px"><p class="q-label">Perbaiki kalimat ini</p><p class="q-text" style="font-size:24px">I am come from Bandung.</p><div class="opts">' + demo + '</div>' + demoFb + '</div></section>' +
@@ -2199,9 +2217,29 @@
     const b = h.querySelector('.nav-toggle');
     if (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu'); }
   }
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggleMenu(false); });
+  function closeDD(except) {
+    document.querySelectorAll('.nav-dd.open').forEach((d) => {
+      if (d === except) return;
+      d.classList.remove('open');
+      const b = d.querySelector('.nav-dd-btn'); if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      const b = document.querySelector('.nav-dd.open .nav-dd-btn');
+      toggleMenu(false); closeDD();
+      if (b) b.focus();
+    }
+  });
 
   document.addEventListener('click', function (e) {
+    const dd = e.target.closest('.nav-dd');
+    closeDD(dd);
+    if (dd && e.target.closest('.nav-dd-btn')) {
+      const open = dd.classList.toggle('open');
+      e.target.closest('.nav-dd-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
     if (e.target.closest('#sitehdr .nav a, #sitehdr .nav [data-scroll]')) toggleMenu(false);
     const sc = e.target.closest('[data-scroll]');
     if (sc) {
