@@ -656,6 +656,62 @@
   }
 
   /* ---------- halaman: dashboard ---------- */
+  const GRAM_GROUPS = [['tenses', 'Tenses'], ['lain', 'Topik lainnya']];
+  const TENSE_SETS = [['Present Tense', 1, 4], ['Past Tense', 5, 8], ['Future Tense', 9, 12], ['Past Future Tense', 13, 16]];
+  const FOLD = {}; // bagian yang sedang dibuka atau ditutup
+  document.addEventListener('toggle', (e) => {
+    const t = e.target;
+    if (t && t.getAttribute && t.getAttribute('data-fold')) FOLD[t.getAttribute('data-fold')] = t.open;
+  }, true);
+
+  /* bagian materi grammar bisa dibuka dan ditutup lewat judulnya */
+  function foldSet(sec, open) {
+    sec.classList.toggle('closed', !open);
+    const b = sec.querySelector(':scope > .fold-top > .fold-btn');
+    if (b) b.setAttribute('aria-expanded', String(open));
+    if (!open) sec.querySelectorAll('video').forEach((v) => v.pause());
+    FOLD[sec.getAttribute('data-sec')] = open;
+  }
+  function foldInit(prefix) {
+    const secs = Array.from(document.querySelectorAll('#main .stack > section.card:not(.dl-card)'));
+    if (secs.length < 2) return;
+    secs.forEach((sec, i) => {
+      const top = sec.firstElementChild;
+      const h = top.matches('h3') ? top : top.querySelector('h3, h2');
+      const key = prefix + ':' + i;
+      sec.setAttribute('data-sec', key);
+      sec.classList.add('fold');
+      top.classList.add('fold-top');
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'fold-btn';
+      b.setAttribute('aria-label', 'Buka atau tutup: ' + (h || top).textContent.trim());
+      b.addEventListener('click', () => foldSet(sec, sec.classList.contains('closed')));
+      top.appendChild(b);
+      foldSet(sec, FOLD[key] === true);
+    });
+    const bar = document.createElement('div');
+    bar.className = 'fold-bar';
+    bar.innerHTML = '<p>' + secs.length + ' bahasan. Klik judul untuk membuka atau menutup.</p><button type="button" class="btn btn-small">Buka semua</button><button type="button" class="btn btn-small">Tutup semua</button>';
+    bar.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => secs.forEach((s) => foldSet(s, i === 0))));
+    secs[0].parentNode.insertBefore(bar, secs[0]);
+  }
+  function lessonList(c) {
+    const list = (ls) => '<div class="list">' + ls.map((l) => lessonRow(l, 'app')).join('') + '</div>';
+    if (c.key !== 'grammar') return list(c.all);
+    const nl = nextLesson(c);
+    return GRAM_GROUPS.map((g) => {
+      const ls = c.all.filter((l) => (l.group || 'tenses') === g[0]);
+      if (!ls.length) return '';
+      const body = g[0] !== 'tenses' ? list(ls) : TENSE_SETS.map((t) => {
+        const part = ls.filter((l) => l.no >= t[1] && l.no <= t[2]);
+        const key = 'set:' + t[0];
+        const open = key in FOLD ? FOLD[key] : !!(nl && part.indexOf(nl) >= 0);
+        const done = part.filter((l) => prog(l.id).done).length;
+        return '<details class="tense-set" data-fold="' + key + '"' + (open ? ' open' : '') + '><summary><span class="ts-txt"><strong>' + t[0] + '</strong><span>' + part.map((l) => l.no + '. ' + esc(l.title)).join(' \u00b7 ') + '</span></span><span class="chip">' + done + '/' + part.length + ' selesai</span></summary>' + list(part) + '</details>';
+      }).join('');
+      return '<h3 class="list-sub">' + g[1] + ' <span>' + ls.length + ' topik</span></h3>' + body;
+    }).join('');
+  }
   function dashboard(courseKey) {
     const c = COURSES[courseKey] || COURSES.speaking;
     const u = user();
@@ -678,10 +734,10 @@
       : '';
     return header(['dashboard']) + '<main id="main" class="page"><div class="stack" style="gap:10px"><span class="chip chip-mint" style="align-self:flex-start">' + (DB.testMode ? 'Mode uji: pelajaran premium terbuka' : 'Akun gratis') + '</span>' +
       '<h1 id="main-title" tabindex="-1">Halo, ' + esc(u.name) + '! Siap lanjut belajar?</h1></div>' +
-      '<nav class="course-tabs" aria-label="Pilih course"><a href="#dashboard"' + (c.key === 'speaking' ? ' aria-current="page"' : '') + '>' + esc(COURSE.title) + '</a><a href="#grammar"' + (c.key === 'grammar' ? ' aria-current="page"' : '') + '>' + esc(GRAMMAR.title) + '</a></nav>' +
+      '<nav class="course-tabs" aria-label="Pilih course"><a href="#dashboard"' + (c.key === 'speaking' ? ' aria-current="page"' : '') + '>Pede Speaking</a><a href="#grammar"' + (c.key === 'grammar' ? ' aria-current="page"' : '') + '>Pede Grammar</a></nav>' +
       '<div class="cols"><div class="main">' + nextCard +
-      '<section aria-labelledby="cm" class="stack"><div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px"><h2 id="cm" style="font-size:22px">' + esc(c.course.title) + '</h2><span class="muted" style="font-size:15px">' + doneCount(c) + ' dari ' + c.lessons.length + ' ' + c.unit.toLowerCase() + ' selesai' + (c.all.length > c.lessons.length ? ' · ' + (c.all.length - c.lessons.length) + ' segera hadir' : '') + '</span></div>' +
-      '<div class="list">' + c.all.map((l) => lessonRow(l, 'app')).join('') + '</div></section></div>' +
+      '<section aria-labelledby="cm" class="stack"><div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px"><h2 id="cm" style="font-size:22px">' + esc(c.key === 'speaking' ? 'Pede Speaking' : 'Pede Grammar') + '</h2><span class="muted" style="font-size:15px">' + doneCount(c) + ' dari ' + c.lessons.length + ' ' + c.unit.toLowerCase() + ' selesai' + (c.all.length > c.lessons.length ? ' · ' + (c.all.length - c.lessons.length) + ' segera hadir' : '') + '</span></div>' +
+      lessonList(c) + '</section></div>' +
       '<aside class="side">' + upsell + '<section class="card" style="background:var(--lav-light)"><h2 style="font-size:17px;margin-bottom:6px">Laporan hasil belajar</h2><p class="muted" style="font-size:15px;margin-bottom:12px">Lihat nilai Latihan dan Ulas di setiap pelajaran, lalu cetak atau simpan sebagai PDF.</p><a class="btn btn-small btn-flat" href="#laporan">Buka laporan</a></section><section class="card" style="background:var(--lav-light)"><h2 style="font-size:17px;margin-bottom:6px">Data saya</h2><p class="muted" style="font-size:15px;margin-bottom:12px">Unduh cadangan kemajuan belajarmu, atau buka mode uji.</p><a class="btn btn-small btn-flat" href="#data">Buka Data saya</a></section></aside></div></main>' + FOOT;
   }
 
@@ -1453,8 +1509,8 @@
 
     if (ex.type === 'mc') {
       const order = shuffledIdx(ex.options.length, seedBase, false);
-      const longOpt = ex.options.some((o) => String(o).length > 18);
-      body = '<div class="opts mq-opts n' + ex.options.length + (longOpt ? ' long' : '') + '" role="group" aria-label="Pilihan jawaban">' + order.map((oi, pos) => {
+      const longOpt = ex.options.some((o) => String(o).length > 12);
+      body ='<div class="opts mq-opts n' + ex.options.length + (longOpt ? ' long' : '') + '" role="group" aria-label="Pilihan jawaban">' + order.map((oi, pos) => {
         let cls = 'opt'; let tag = '';
         if (answered) {
           if (oi === ex.answer) { cls += ' right'; tag = '<span class="tag">' + ICON.check(16) + 'Jawaban yang benar</span>'; }
@@ -2085,6 +2141,7 @@
     document.body.classList.toggle('is-landing', p.length === 0);
     document.body.classList.toggle('quiz-big', p[0] === 'kuis' && QZ.big);
     { const gl = p[0] === 'pelajaran' ? lessonById(p[1]) : null; document.body.classList.toggle('gram', !!(gl && courseOf(gl) === COURSES.grammar)); }
+    if (p[0] === 'pelajaran' && document.body.classList.contains('gram') && P && (P.key === 'pelajari' || P.key === 'pahami')) foldInit(P.id + ':' + P.key);
     applyHeard();
     refreshStudyUI();
     cbInit();

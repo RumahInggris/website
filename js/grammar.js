@@ -13,7 +13,7 @@
    ============================================================ */
 
 window.GRAMMAR = {
-  title: "Grammar Dasar",
+  title: "Pede Grammar",
   level: "Elementary",
   unit: "Topik",
 
@@ -52,7 +52,7 @@ window.GRAMMAR = {
     ],
     cta: {
       title: "Sudah ketemu jawabannya? Sekarang pahami alasannya.",
-      text: "Semua soal tadi dibahas lengkap, dengan contoh, rumus berwarna, dan latihan, di course Grammar Dasar, Topik 1: Simple Present.",
+      text: "Semua soal tadi dibahas lengkap, dengan contoh, rumus berwarna, dan latihan, di course Pede Grammar, Topik 1: Simple Present.",
       buttons: [["Mulai belajar Simple Present", "#pelajaran-simplepresent-pelajari"], ["Lihat cara beli", "#beli"]]
     }
     },
@@ -82,7 +82,7 @@ window.GRAMMAR = {
     ],
     cta: {
       title: "Sudah ketemu jawabannya? Sekarang pahami alasannya.",
-      text: "Semua soal tadi dibahas lengkap, dengan contoh, rumus berwarna, dan latihan, di course Grammar Dasar, Topik 2: Present Continuous.",
+      text: "Semua soal tadi dibahas lengkap, dengan contoh, rumus berwarna, dan latihan, di course Pede Grammar, Topik 2: Present Continuous.",
       buttons: [["Mulai belajar Present Continuous", "#pelajaran-presentcontinuous-pelajari"], ["Lihat cara beli", "#beli"]]
     }
     },
@@ -112,7 +112,7 @@ window.GRAMMAR = {
     ],
     cta: {
       title: "Sudah ketemu jawabannya? Sekarang pahami alasannya.",
-      text: "Semua soal tadi dibahas lengkap, dengan contoh, rumus berwarna, dan latihan, di course Grammar Dasar, Topik 3: Present Perfect.",
+      text: "Semua soal tadi dibahas lengkap, dengan contoh, rumus berwarna, dan latihan, di course Pede Grammar, Topik 3: Present Perfect.",
       buttons: [["Mulai belajar Present Perfect", "#pelajaran-presentperfect-pelajari"], ["Lihat cara beli", "#beli"]]
     }
     }
@@ -358,8 +358,8 @@ window.GRAMMAR = {
         {"type":"fillset","part":"Isian beruntun","q":"Lengkapi empat kalimat Present Perfect di bawah ini.","items":[{"q":"Positif. (Artinya: Saya sudah belajar bahasa Inggris.)","before":"I","after":"studied English.","answers":["have"],"why":"I memakai have, lalu V3: have studied."},{"q":"Positif. (Artinya: Dia sudah membuat kue.)","before":"She has","after":"a cake.","answers":["made"],"why":"V3 dari make adalah made."},{"q":"Negatif. (Artinya: Dia belum menelepon saya.)","before":"He","after":"called me.","answers":["hasn't","has not"],"why":"He memakai has, jadi negatifnya hasn't atau has not."},{"q":"Pertanyaan. (Artinya: Apa yang sudah kamu kerjakan?)","before":"What","after":"you done?","answers":["have"],"why":"Pola: kata tanya + have + you + V3."}]}
       ]
     },
-    { id: "simplefuture", no: 4, title: "Simple Future", summary: "Rencana dan janji: I will call you tomorrow.", soon: true },
-    { id: "thereisare", no: 5, title: "There is dan There are", summary: "Menyatakan ada atau tidak adanya sesuatu.", soon: true },
-    { id: "pronouns", no: 6, title: "Kata ganti dan kepunyaan", summary: "I, me, my, mine dan pasangannya.", soon: true }
+
+    { id: "thereisare", no: 1, group: "lain", title: "There is dan There are", summary: "Menyatakan ada atau tidak adanya sesuatu.", soon: true },
+    { id: "pronouns", no: 2, group: "lain", title: "Kata ganti dan kepunyaan", summary: "I, me, my, mine dan pasangannya.", soon: true }
   ]
 };
