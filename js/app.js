@@ -12,7 +12,7 @@
     grammar: { key: 'grammar', hash: '#grammar', course: GRAMMAR, lessons: GRAM_READY, all: GRAMMAR.lessons, unit: 'Topik' }
   };
   const courseOf = (l) => (GRAM_READY.indexOf(l) >= 0 ? COURSES.grammar : COURSES.speaking);
-  const unitOf = (l) => courseOf(l).unit;
+  const unitOf = (l) => l.unit || courseOf(l).unit;
   const STEPS = [
     { key: 'pelajari', label: 'Pelajari', src: 'learn' },
     { key: 'pahami', label: 'Pahami', src: 'understand' },
@@ -402,6 +402,9 @@
     }
     return (storageOK ? '' : '<div class="warn" role="alert">Penyimpanan di browser ini tidak tersedia, jadi kemajuan belajarmu tidak akan tersimpan. Coba buka dengan Chrome atau Edge.</div>') +
       '<header class="site-header" id="sitehdr"><a class="logo" href="#beranda" aria-label="pedeinggris, ke halaman utama"><span class="logo-mark" aria-hidden="true">P</span><span class="logo-text">pedeinggris</span></a>' +
+      '<button type="button" class="theme-toggle" data-act="theme" aria-label="Ganti mode terang atau gelap" title="Mode terang / gelap">' +
+      '<svg class="i-moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>' +
+      '<svg class="i-sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>' +
       '<button type="button" class="nav-toggle" data-act="menu" aria-expanded="false" aria-controls="mainnav" aria-label="Buka menu"><span></span><span></span><span></span></button>' +
       '<nav class="nav" id="mainnav" aria-label="Menu utama"><div class="nav-main">' + main + '</div><div class="nav-cta' + (u ? ' user' : '') + '">' + cta + '</div></nav></header>';
   }
@@ -693,7 +696,7 @@
   }
 
   /* ---------- halaman: dashboard ---------- */
-  const GRAM_GROUPS = [['tenses', 'Tenses'], ['lain', 'Topik lainnya']];
+  const GRAM_GROUPS = [['pos', 'Part of Speech'], ['tenses', 'Tenses'], ['lain', 'Topik lainnya']];
   const TENSE_SETS = [['Present Tense', 1, 4], ['Past Tense', 5, 8], ['Future Tense', 9, 12], ['Past Future Tense', 13, 16]];
   const FOLD = {}; // bagian yang sedang dibuka atau ditutup
   document.addEventListener('toggle', (e) => {
@@ -739,7 +742,9 @@
     return GRAM_GROUPS.map((g) => {
       const ls = c.all.filter((l) => (l.group || 'tenses') === g[0]);
       if (!ls.length) return '';
-      const body = g[0] !== 'tenses' ? list(ls) : TENSE_SETS.map((t) => {
+      const posOpen = 'set:pos' in FOLD ? FOLD['set:pos'] : !!(nl && ls.indexOf(nl) >= 0);
+      const posSet = () => '<details class="tense-set" data-fold="set:pos"' + (posOpen ? ' open' : '') + '><summary><span class="ts-txt"><strong>Part of Speech</strong><span>' + ls.map((l) => l.no + '. ' + esc(l.title)).join(' \u00b7 ') + '</span></span><span class="chip">' + ls.filter((l) => prog(l.id).done).length + '/' + ls.length + ' selesai</span></summary>' + list(ls) + '</details>';
+      const body = g[0] === 'pos' ? posSet() : g[0] !== 'tenses' ? list(ls) : TENSE_SETS.map((t) => {
         const part = ls.filter((l) => l.no >= t[1] && l.no <= t[2]);
         const key = 'set:' + t[0];
         const open = key in FOLD ? FOLD[key] : !!(nl && part.indexOf(nl) >= 0);
@@ -759,7 +764,7 @@
           const doneN = Object.keys(p.stepsDone).length;
           const key = stepFirstUndone(nl);
           const st = STEPS.find((s) => s.key === key);
-          return '<section class="hero-card" aria-labelledby="lanjut"><p id="lanjut" style="font-weight:700;font-size:14px">Lanjutkan belajar</p><h2>' + c.unit + ' ' + nl.no + ': ' + esc(nl.title) + '</h2>' +
+          return '<section class="hero-card" aria-labelledby="lanjut"><p id="lanjut" style="font-weight:700;font-size:14px">Lanjutkan belajar</p><h2>' + unitOf(nl) + ' ' + nl.no + ': ' + esc(nl.title) + '</h2>' +
             '<div class="bar" role="progressbar" aria-label="Kemajuan pelajaran" aria-valuenow="' + (doneN * 20) + '" aria-valuemin="0" aria-valuemax="100"><span style="width:' + (doneN * 20) + '%"></span></div>' +
             '<p style="font-size:15px">Langkah ' + (STEPS.indexOf(st) + 1) + ' dari 5: ' + st.label + '</p>' +
             '<a class="btn btn-primary" href="#pelajaran-' + nl.id + '-' + key + '">' + (doneN ? 'Lanjutkan' : 'Mulai') + '</a></section>';
@@ -1694,11 +1699,11 @@
     let nextBtn = '';
     if (nextL) {
       const g = gate(nextL);
-      if (!g) nextBtn = '<a class="btn btn-primary" href="#pelajaran-' + nextL.id + '">Lanjut ke ' + cc.unit.toLowerCase() + ' ' + nextL.no + '</a>';
+      if (!g) nextBtn = '<a class="btn btn-primary" href="#pelajaran-' + nextL.id + '">Lanjut ke ' + unitOf(nextL).toLowerCase() + ' ' + nextL.no + '</a>';
       else if (g === 'login') nextBtn = '<a class="btn btn-primary" href="#masuk-' + nextL.id + '">Buat akun gratis untuk lanjut</a>';
       else nextBtn = '<a class="btn btn-primary" href="#beli">Buka pelajaran berikutnya</a>';
     }
-    return '<section class="card card-shadow stack lock-card"><h2 id="main-title" tabindex="-1" style="font-size:28px">' + cc.unit + ' ' + lesson.no + ' selesai!</h2>' +
+    return '<section class="card card-shadow stack lock-card"><h2 id="main-title" tabindex="-1" style="font-size:28px">' + unitOf(lesson) + ' ' + lesson.no + ' selesai!</h2>' +
       '<p>Nilai latihan: <strong>' + (sc.latihan ? sc.latihan.right + ' dari ' + sc.latihan.total : '-') + '</strong>. Nilai ulas: <strong>' + (sc.ulas ? sc.ulas.right + ' dari ' + sc.ulas.total : '-') + '</strong>.</p>' +
       (u ? '' : '<p class="notice">Kemajuanmu belum tersimpan karena belum masuk. Buat akun gratis supaya tersimpan di komputer ini.</p>') +
       '<div class="btn-row" style="justify-content:center">' + nextBtn + (u ? '<a class="btn" href="' + cc.hash + '">Kembali ke daftar pelajaran</a>' : '<a class="btn" href="#masuk">Buat akun gratis</a>') + '</div></section>' + dlCard(lesson);
@@ -2044,6 +2049,16 @@
     if (T && !QZ.s[T.id]) QZ.s[T.id] = { open: {}, pick: {} };
     return { T, st: T ? QZ.s[T.id] : null, tops };
   }
+  /* tombol topik kuis: baris kelompok waktu, lalu tense di kelompok yang dipilih */
+  function qzTabs(tops, Q) {
+    const groups = [];
+    tops.forEach((t) => { const g = t.group || 'Present'; let x = groups.find((y) => y.g === g); if (!x) groups.push(x = { g: g, list: [] }); x.list.push(t); });
+    const cur = groups.find((x) => x.list.indexOf(Q) >= 0) || groups[0];
+    const btn = (id, label, on, cls) => '<button type="button" class="qz-tab' + cls + '" data-act="qzTab" data-t="' + id + '" aria-pressed="' + on + '" aria-selected="' + on + '">' + esc(label) + '</button>';
+    return '<nav class="qz-groups" aria-label="Pilih topik kuis"><div class="qz-tabs qz-gtabs">' + groups.map((x) => btn(x === cur ? Q.id : x.list[0].id, x.g, x === cur, ' qz-gtab')).join('') + '</div>' +
+      '<div class="qz-tabs">' + cur.list.map((t) => btn(t.id, t.label, t === Q, '')).join('') + '</div></nav>';
+  }
+
   function kuisView() {
     const { T: Q, st, tops } = quizNow();
     if (!Q) return header(['kuis']) + '<main id="main" class="page narrow"><p>Kuis belum tersedia.</p></main>' + FOOT;
@@ -2123,7 +2138,7 @@
 
     return header(['kuis']) + '<main id="main" class="page quiz' + (QZ.big ? ' big' : '') + (enter ? ' qz-enter' : '') + '"><section class="qz-hero' + fxHero + '">' + qDeco() +
       '<div class="qz-hero-txt"><h1 id="main-title" tabindex="-1"><span class="t1">Basic</span> <span class="t2">Grammar</span> <span class="t3">Quiz</span></h1>' +
-      '<nav class="qz-tabs" role="tablist" aria-label="Pilih topik kuis">' + tops.map((t) => '<button type="button" role="tab" class="qz-tab" data-act="qzTab" data-t="' + t.id + '" aria-selected="' + (t.id === Q.id ? 'true' : 'false') + '">' + esc(t.label) + '</button>').join('') + '</nav>' +
+      qzTabs(tops, Q) +
       '<p class="qz-intro">' + esc(Q.intro) + '</p><div class="qz-tools">' +
       (allOpen ? '<button type="button" class="btn btn-small" data-act="qzReset">Tutup semua jawaban</button>' : '<button type="button" class="btn btn-small btn-primary" data-act="qzAll">Buka semua jawaban</button>') +
       '<button type="button" class="btn btn-small" data-act="toggleSound" aria-pressed="' + (soundOn() ? 'true' : 'false') + '">' + (soundOn() ? ICON.sound(18) + ' Suara hidup' : ICON.mute(18) + ' Suara mati') + '</button>' +
@@ -2360,6 +2375,7 @@
     if (act === 'rdAckNo') { RD.ask = null; rdRender(); return; }
     if (act === 'rdManual') { const i = Number(el.getAttribute('data-i')); const p = prog(P.id); if (!p.apply.reads) p.apply.reads = {}; if (p.apply.reads[i]) delete p.apply.reads[i]; else p.apply.reads[i] = { attempts: 0, best: null, manual: true }; save(); rdRender(); return; }
     if (act === 'rdSlow') { const t = el.getAttribute('data-text'); speakClip(clipSlug(t), prepText(t), el, SLOW_RATE); return; }
+    if (act === 'theme') { const r = document.documentElement; const t = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; r.setAttribute('data-theme', t); try { localStorage.setItem('pi-theme', t); } catch (e) { } return; }
     if (act === 'menu') { toggleMenu(); return; }
     if (act === 'logout') { DB.session = null; save(); P = null; location.hash = '#beranda'; render(); return; }
     if (act === 'export') {

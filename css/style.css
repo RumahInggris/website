@@ -1992,3 +1992,15 @@ body #main-title span.t2 { color: var(--accent); }
 .pb-label { display: flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; padding: 12px 14px; border-radius: 18px; background: #DDEBFF; }
 .pb-label h3 { margin: 0; font-size: 17px; line-height: 1.35; color: var(--navy); }
 .testi-card.pb-point p { padding: 0 4px; font-size: 17px; }
+
+/* ---------- tombol mode terang / gelap ---------- */
+.theme-toggle { order: 3; flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--accent); cursor: pointer; }
+.theme-toggle .i-sun, html[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+html[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+@media (max-width: 900px) { .theme-toggle { order: 0; margin-left: auto; } .site-header .nav-toggle { margin-left: -18px; } }
+
+/* ---------- kelompok tombol topik kuis ---------- */
+.qz-groups { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.qz-groups .qz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.qz-groups .qz-gtabs { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.page.quiz .qz-groups .qz-gtab { text-transform: uppercase; letter-spacing: .05em; font-size: 13px; }
