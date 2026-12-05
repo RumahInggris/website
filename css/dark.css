@@ -785,5 +785,8 @@ html[data-theme="dark"] .pb-label { border-radius: 18px; background: #192A43; }
 html[data-theme="dark"] .pb-label h3 { color: var(--navy); }
 html[data-theme="dark"] .theme-toggle { border: 1px solid var(--line); border-radius: 14px; background: #121D30; color: #8CB4FF; }
 html[data-theme="dark"] .qz-groups .qz-gtabs { border-bottom: 1px solid var(--line); }
+html[data-theme="dark"] .aset-fold > summary { border: 1px solid var(--line); border-radius: 999px; background: #121D30; }
+html[data-theme="dark"] .rpa > div { border: 1px solid var(--line); border-radius: 14px; background: #121D30; }
+html[data-theme="dark"] .rpa-wrong li { border: 1px solid var(--line); border-radius: 12px; background: #121D30; }
 }
 html[data-theme="dark"] svg[stroke="#0F2747"][stroke-width="2.5"] { stroke: currentColor; }

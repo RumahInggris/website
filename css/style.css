@@ -408,6 +408,7 @@ body.is-landing .cta h2 { letter-spacing: -.02em; }
 .cellsay { display: inline-flex; align-items: center; gap: 10px; }
 .cellsay .say.inline { margin-right: 0; }
 table.tbl td { overflow-wrap: anywhere; }
+table.tbl.stack { display: table; } /* kelas .stack umum (flex) tidak boleh memecah kolom tabel */
 @media (max-width: 640px) {
   .tbl-wrap.stack-wrap { overflow: visible; }
   table.tbl.stack, table.tbl.stack tbody, table.tbl.stack tr, table.tbl.stack td { display: block; width: 100%; }
@@ -2004,3 +2005,21 @@ html[data-theme="dark"] .theme-toggle .i-sun { display: block; }
 .qz-groups .qz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .qz-groups .qz-gtabs { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .page.quiz .qz-groups .qz-gtab { text-transform: uppercase; letter-spacing: .05em; font-size: 13px; }
+
+/* halaman pelajaran ringkas: materi langsung terlihat */
+.aset-fold > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-weight: 800; font-size: 14px; cursor: pointer; list-style: none; }
+.aset-fold > summary::-webkit-details-marker { display: none; }
+.aset-fold > summary::after { content: "▾"; margin-left: auto; }
+.aset-fold[open] > summary::after { content: "▴"; }
+.aset-fold[open] > .audio-settings { margin-top: 8px; }
+#heard-bar .legend { display: none; }
+
+/* penyemangat, kesimpulan, saran di hasil dan laporan */
+.rpa { display: grid; gap: 8px; margin: 0; text-align: left; width: 100%; }
+.rpa > div { border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; background: #fff; }
+.rpa dt { font-weight: 800; font-size: 13px; }
+.rpa dd { margin: 4px 0 0; font-size: 15px; }
+.rpa-wrong { text-align: left; width: 100%; }
+.rpa-wrong summary { cursor: pointer; font-weight: 800; min-height: 44px; display: flex; align-items: center; }
+.rpa-wrong ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rpa-wrong li { display: grid; gap: 4px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; font-size: 14px; }

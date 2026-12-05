@@ -119,7 +119,7 @@
 
     /* video penjelasan (kalau sudah ada) tampil tepat setelah pengantar */
     if (s.video) {
-      learn.splice(1, 0, { t: 'video', src: 'video/' + s.video.file + '.mp4', poster: 'video/' + s.video.file + '.jpg', title: 'Video penjelasan ' + s.title, text: 'Tonton dulu penjelasannya (' + s.video.length + '), lalu lanjut membaca di bawah. Video bisa dijeda dan diulang kapan saja.' });
+      learn.splice(1, 0, { t: 'video', src: 'video/' + s.video.file + '.mp4?v=20261204k', poster: 'video/' + s.video.file + '.jpg?v=20261204k', title: 'Video penjelasan ' + s.title, text: 'Tonton dulu penjelasannya (' + s.video.length + '), lalu lanjut membaca di bawah. Video bisa dijeda dan diulang kapan saja.' });
     }
 
     return {
@@ -407,6 +407,7 @@
   /* ------------------------------------------------------- 13 */
   {
     id: 'simplepastfuture', no: 13, title: 'Simple Past Future', verb: 'v1',
+    video: { file: 'simple-past-future-penjelasan', length: 'sekitar 4 menit' },
     summary: 'Rencana yang diucapkan di masa lalu: She said that she would visit Grandma.',
     intro: 'dipakai untuk menyatakan <mark class="hl">sesuatu yang dulu dikatakan akan terjadi</mark>.',
     lead: 'Rencana, janji, atau prediksi <mark class="hl">dilihat dari masa lalu</mark>.',
@@ -436,6 +437,7 @@
   /* ------------------------------------------------------- 14 */
   {
     id: 'pastfuturecontinuous', no: 14, title: 'Past Future Continuous', verb: 'ing',
+    video: { file: 'past-future-continuous-penjelasan', length: 'sekitar 4 menit' },
     summary: 'Dulu dikatakan akan sedang berlangsung: She said that she would be reading.',
     intro: 'dipakai untuk kegiatan yang <mark class="hl">dulu dikatakan akan sedang berlangsung pada waktu tertentu</mark>.',
     lead: 'Gabungan <mark class="hl">sudut pandang masa lalu</mark> dan kegiatan yang <mark class="hl">sedang berlangsung</mark>.',
@@ -465,6 +467,7 @@
   /* ------------------------------------------------------- 15 */
   {
     id: 'pastfutureperfect', no: 15, title: 'Past Future Perfect', verb: 'v3',
+    video: { file: 'past-future-perfect-penjelasan', length: 'sekitar 4 menit' },
     summary: 'Dulu dikatakan akan sudah selesai: She said that she would have cleaned the room.',
     intro: 'dipakai untuk hal yang <mark class="hl">dulu diperkirakan akan sudah selesai pada batas waktu tertentu</mark>.',
     lead: 'Dilihat dari masa lalu, pada <mark class="hl">batas waktu itu kegiatannya sudah selesai</mark>.',
@@ -494,6 +497,7 @@
   /* ------------------------------------------------------- 16 */
   {
     id: 'pastfutureperfectcontinuous', no: 16, title: 'Past Future Perfect Continuous', verb: 'ing',
+    video: { file: 'past-future-perfect-continuous-penjelasan', length: 'sekitar 4 menit' },
     summary: 'Dulu diperkirakan sudah berlangsung berapa lama: She would have been cooking for two hours.',
     intro: 'dipakai untuk menyatakan <mark class="hl">dulu diperkirakan sebuah kegiatan akan sudah berlangsung berapa lama</mark>.',
     lead: 'Dari sudut pandang masa lalu, yang ditekankan adalah <mark class="hl">lamanya kegiatan sampai satu titik waktu</mark>.',

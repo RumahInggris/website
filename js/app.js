@@ -331,10 +331,11 @@
       '<button type="button" class="ic ic-play" data-act="testVoice" aria-label="Tes suara"><span class="ic-pic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="ic-t">Tes</span></button></div>' +
       (useBrowser ? '<details class="ic-tip"' + (audioOpen ? ' open' : '') + '><summary>Suara kurang natural?</summary><p class="muted aset-tip">' + tip + '</p></details>' : '') + '</div>';
   }
+  let asetOpen = false; /* pengaturan suara di halaman pelajaran: tertutup supaya materi langsung terlihat */
   function refreshAudioUI() {
     const bar = $('#audio-bar');
     if (bar) {
-      if (document.querySelector('#main ' + AUDIO_SEL.split(',').join(',#main '))) { bar.hidden = false; bar.innerHTML = audioPanel(); } else { bar.hidden = true; bar.innerHTML = ''; }
+      if (document.querySelector('#main ' + AUDIO_SEL.split(',').join(',#main '))) { bar.hidden = false; bar.innerHTML = '<details class="aset-fold"' + (asetOpen ? ' open' : '') + '><summary>' + ICON.sound(18) + ' Pengaturan suara</summary>' + audioPanel() + '</details>'; bar.firstChild.addEventListener('toggle', (e) => { asetOpen = e.target.open; }); } else { bar.hidden = true; bar.innerHTML = ''; }
     }
     const d = $('#audio-data');
     if (d) d.innerHTML = audioPanel();
@@ -1525,8 +1526,7 @@
       let tail = '';
       if (!st) tail = '<div><button type="button" class="btn" data-act="fsCheck" data-i="' + i + '">Periksa</button></div>';
       else if (st === 'right') tail = '<div class="feedback right" role="status"><h3>Tepat!</h3><p>' + whyHtml + '</p></div>';
-      else tail = '<div class="feedback wrong" role="status"><h3>Belum tepat.</h3><p>Jawaban yang benar: <strong>' + esc((it.before ? it.before + ' ' : '') + it.answers[0] + (it.after ? ' ' + it.after : '')) + '</strong></p><p>' + whyHtml + '</p></div>' +
-        '<div class="btn-row"><button type="button" class="btn" data-act="fsRetry" data-i="' + i + '">Ulangi kalimat ini</button></div>';
+      else tail = '<div class="feedback wrong" role="status"><h3>Belum tepat.</h3><p>Jawaban yang benar: <strong>' + esc((it.before ? it.before + ' ' : '') + it.answers[0] + (it.after ? ' ' + it.after : '')) + '</strong></p><p>' + whyHtml + '</p></div>';
       return '<li class="fs-item ' + st + '"><p class="fs-q"><span class="fs-n">' + (i + 1) + '</span>' + esc(it.q || 'Kata apa yang dieja?') + '</p>' + (it.spell ? listenRow(it.spell) : '') +
         '<div class="fill"><span>' + esc(it.before || '') + '</span><input class="fs-input" type="text" data-i="' + i + '" aria-label="Jawaban kalimat nomor ' + (i + 1) + '" autocomplete="off" autocapitalize="none" spellcheck="false" value="' + esc(fs.v[i] || '') + '"' + ro + '><span>' + esc(it.after || '') + '</span></div>' + tail + '</li>';
     }).join('');
@@ -1585,8 +1585,7 @@
       }
       const last = P.exIdx === n - 1;
       fb = '<div id="feedback" tabindex="-1" class="feedback ' + (right ? 'right' : 'wrong') + '" role="status"><h3>' + (right ? 'Tepat!' : 'Belum tepat.') + '</h3>' +
-        (right ? '' : '<p>Jawaban yang benar: <strong>' + esc(correctText) + '</strong></p>') + '<p>' + rich(ex.why) + '</p></div>' +
-        (right ? '' : '<div class="btn-row"><button type="button" class="btn" data-act="retry">Ulangi soal ini</button></div>');
+        (right ? '' : '<p>Jawaban yang benar: <strong>' + esc(correctText) + '</strong></p>') + '<p>' + rich(ex.why) + '</p></div>';
     }
     const lastQ = P.exIdx === n - 1;
     fb += '<div class="ex-nav"><button type="button" class="btn" data-act="prevEx"' + (P.exIdx === 0 ? ' disabled' : '') + ' aria-label="Soal sebelumnya">' + ICON.back(18) + ' Kembali</button>' +
@@ -1607,14 +1606,13 @@
     const C = 2 * Math.PI * 52;
     const star = (on, i) => '<svg class="qs-star' + (on ? ' on' : '') + '" style="--k:' + i + '" viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" focusable="false"><path d="M24 4l6.2 13.2 14.4 1.8-10.6 9.9 2.7 14.3L24 36.2 11.3 43.2 14 28.9 3.4 19l14.4-1.8z" stroke-linejoin="round"/></svg>';
     const title = ratio === 1 ? 'Sempurna!' : (good ? 'Luar biasa!' : (ratio >= 0.5 ? 'Bagus sekali!' : 'Terus semangat!'));
-    const msg = good ? 'Mantap! Kamu sudah menguasai bagian ini.' : 'Bagus, kamu sudah mencoba. Ulangi sekali lagi supaya makin lancar, atau lanjut kalau sudah merasa cukup.';
     return '<section class="card card-shadow stack sum-g qx qx-sum ext' + (good ? '1' : '0') + ' q-enter" aria-labelledby="hasil">' + qDeco() +
       '<div class="qs-mas qx-mas m-' + (good ? 'happy' : 'think') + '" aria-hidden="true">' + qMascot(good ? 'happy' : 'think', 120) + '</div>' +
       '<p class="qs-title">' + esc(title) + '</p><h2 id="hasil" style="font-size:22px">Hasil ' + esc(step.label.toLowerCase()) + '</h2>' +
       '<div class="qs-ring"><svg viewBox="0 0 120 120" width="190" height="190" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="52" class="qs-trk"/><circle cx="60" cy="60" r="52" class="qs-bar" style="stroke-dasharray:' + C.toFixed(1) + ';--off:' + (C * (1 - ratio)).toFixed(1) + '" transform="rotate(-90 60 60)"/></svg>' +
       '<p class="score">' + right + ' dari ' + total + '</p></div>' +
       '<div class="qs-stars" role="img" aria-label="' + stars + ' dari 3 bintang">' + [1, 2, 3].map((i) => star(i <= stars, i)).join('') + '</div>' +
-      '<p class="qs-msg">' + esc(msg) + '</p>' +
+      adviceHTML(Math.round(ratio * 100)) + wrongHTML(wrongList(lesson[step.src]), 'Lihat soal yang salah') +
       '<div class="btn-row"><button type="button" class="btn" data-act="redo">Ulangi dari awal</button><button type="button" class="btn btn-primary" data-act="finishEx">' + (isLast ? 'Selesaikan pelajaran' : 'Lanjut: ' + esc(STEPS[STEPS.indexOf(step) + 1].label)) + '</button></div></section>';
   }
 
@@ -1709,10 +1707,6 @@
       '<div class="btn-row" style="justify-content:center">' + nextBtn + (u ? '<a class="btn" href="' + cc.hash + '">Kembali ke daftar pelajaran</a>' : '<a class="btn" href="#masuk">Buat akun gratis</a>') + '</div></section>' + dlCard(lesson);
   }
 
-  function heroHTML(id) {
-    const f = window.LESSON_ART && window.LESSON_ART[id];
-    return f ? '<div class="lh-hero" aria-hidden="true"><svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" focusable="false">' + f() + '</svg></div>' : '';
-  }
   function lessonView(id, keyParam) {
     const lesson = lessonById(id);
     if (!lesson) { location.replace('#dashboard'); return ''; }
@@ -1741,7 +1735,7 @@
         : '<span class="step-arrow off" role="img" aria-label="' + lab + ' belum tersedia">' + ico + '</span>';
     };
     const stepRow = '<div class="step-row">' + arrow('prev', si - 1) + '<p class="step-label">Langkah ' + (si + 1) + ' dari 5: <strong>' + step.label + '</strong></p>' + arrow('next', si + 1) + '</div>';
-    const head = '<div class="lesson-head"><a class="back" href="' + (user() ? courseOf(lesson).hash : '#beranda') + '" aria-label="Kembali ke daftar pelajaran">' + ICON.back(22) + '</a><div><p class="muted" style="font-size:14px">' + unitOf(lesson) + ' ' + lesson.no + '</p><h1 id="main-title" tabindex="-1" style="font-size:22px">' + esc(lesson.title) + '</h1></div><button type="button" class="sfx-btn" data-act="toggleSound" aria-pressed="' + (soundOn() ? 'true' : 'false') + '" aria-label="Efek suara jawaban: ' + (soundOn() ? 'hidup' : 'mati') + '" title="Efek suara jawaban">' + (soundOn() ? ICON.sound(20) : ICON.mute(20)) + '</button></div>' + heroHTML(lesson.id) +
+    const head = '<div class="lesson-head"><a class="back" href="' + (user() ? courseOf(lesson).hash : '#beranda') + '" aria-label="Kembali ke daftar pelajaran">' + ICON.back(22) + '</a><div><p class="muted" style="font-size:14px">' + unitOf(lesson) + ' ' + lesson.no + '</p><h1 id="main-title" tabindex="-1" style="font-size:22px">' + esc(lesson.title) + '</h1></div><button type="button" class="sfx-btn" data-act="toggleSound" aria-pressed="' + (soundOn() ? 'true' : 'false') + '" aria-label="Efek suara jawaban: ' + (soundOn() ? 'hidup' : 'mati') + '" title="Efek suara jawaban">' + (soundOn() ? ICON.sound(20) : ICON.mute(20)) + '</button></div>' +
       seg + stepRow + '<div id="heard-bar" class="heard-bar" hidden></div><div id="audio-bar" class="audio-bar" hidden></div><div id="study-bar" class="study-bar" hidden></div>';
     let main = '';
     if (P.complete) {
@@ -1977,11 +1971,8 @@
     const readN = Object.keys(reads).length; const scored = Object.keys(reads).filter((k) => typeof reads[k].best === 'number').map((k) => reads[k].best);
     const readAvg = scored.length ? Math.round(scored.reduce((x, y) => x + y, 0) / scored.length) : null;
     const chip = p.done ? '<span class="chip chip-mint">Selesai</span>' : (started ? '<span class="chip chip-lav">Sedang dikerjakan</span>' : (lock ? '<span class="chip">Terkunci</span>' : '<span class="chip">Belum dimulai</span>'));
-    let tip;
+    let tip = '';
     if (avg === null) tip = started ? 'Selesaikan Latihan dan Ulas supaya nilainya muncul di sini.' : (lock ? 'Pelajaran ini terbuka setelah kamu memiliki course premium.' : 'Belum dimulai. Mulai dari langkah Pelajari.');
-    else if (avg >= 80) tip = 'Pemahamannya sudah kuat. Siap lanjut ke pelajaran berikutnya.';
-    else if (avg >= 60) tip = 'Cukup baik. Baca ulang langkah Pahami, lalu ulangi Ulas untuk menaikkan nilai.';
-    else tip = 'Masih perlu diulang. Buka lagi langkah Pelajari dan Pahami, lalu coba Latihan lagi.';
     const steps = STEPS.map((st) => '<li class="' + (p.stepsDone[st.key] ? 'done' : '') + '"><span aria-hidden="true">' + (p.stepsDone[st.key] ? '✓' : '○') + '</span> ' + st.label + '<span class="sr-only">' + (p.stepsDone[st.key] ? ', selesai' : ', belum') + '</span></li>').join('');
     const write = readN ? 'Sudah membaca <strong>' + readN + ' dari ' + l.apply.lines.length + ' kalimat</strong> dengan suara' + (readAvg !== null ? ', rata-rata terbaik <strong>' + readAvg + '%</strong> (perkiraan pengenal suara).' : '.') : 'Belum membaca dengan suara.';
     const links = lock ? '' : '<div class="btn-row no-print"><a class="btn btn-small" href="#pelajaran-' + l.id + '-' + (started ? stepFirstUndone(l) : 'pelajari') + '">' + (p.done ? 'Buka pelajaran' : (started ? 'Lanjutkan' : 'Mulai')) + '</a>' +
@@ -1989,7 +1980,7 @@
     return '<section class="card rp-lesson stack rp-c' + ((idx || 0) % 4) + '" aria-labelledby="rp-' + l.id + '"><div class="rp-head"><div><p class="rp-no">' + unitOf(l) + ' ' + l.no + '</p><h2 id="rp-' + l.id + '">' + esc(l.title) + '</h2></div>' + chip + '</div>' +
       '<ol class="rp-steps" aria-label="Langkah belajar">' + steps + '</ol>' +
       '<div class="rp-scores">' + scoreBlock('Latihan', sl) + scoreBlock('Ulas', su) + '</div>' +
-      '<p class="rp-write"><strong>Praktikkan:</strong> ' + write + '</p><p class="rp-tip">' + tip + '</p>' + links + '</section>';
+      '<p class="rp-write"><strong>Praktikkan:</strong> ' + write + '</p>' + (avg === null ? '<p class="rp-tip">' + tip + '</p>' : adviceHTML(avg) + wrongHTML(sl && sl.wrong, 'Soal Latihan yang salah') + wrongHTML(su && su.wrong, 'Soal Ulas yang salah')) + links + '</section>';
   }
   function reportCourse(c, multi) {
     const lessons = c.lessons;
@@ -2004,6 +1995,20 @@
       '<div class="rp-tiles">' + tile(doneCount(c) + ' dari ' + lessons.length, c.unit.toLowerCase() + ' selesai', '🏁', 'y') + tile(avg === null ? '–' : avg + '%', 'nilai rata-rata Latihan dan Ulas', '⭐', 'm') + tile(total ? right + ' dari ' + total : '–', 'soal dijawab benar', '✅', 'l') + tile(readSent + ' dari ' + readAll, 'kalimat sudah dibaca dengan suara', '🎤', 'c') + '</div>' +
       '<div class="rp-grid">' + lessons.map((l, x) => lessonReport(l, x)).join('') + '</div>';
   }
+  function overallHTML(avg) {
+    if (avg === null) return '';
+    const done = [];
+    [COURSES.speaking, COURSES.grammar].forEach((c) => c.lessons.forEach((l) => {
+      const sc = prog(l.id).scores; let r = 0; let t = 0;
+      ['latihan', 'ulas'].forEach((k) => { if (sc[k]) { r += sc[k].right; t += sc[k].total; } });
+      if (t) done.push({ title: l.title, pc: Math.round((r / t) * 100) });
+    }));
+    done.sort((a, b) => b.pc - a.pc);
+    const best = done[0]; const low = done[done.length - 1];
+    const name = (x) => '<strong>' + esc(x.title) + '</strong> (' + x.pc + '%).';
+    const detail = '<p>' + (best.pc >= 60 ? 'Paling kuat: ' + name(best) + ' ' : '') + (low.pc < 80 && (done.length > 1 || best.pc < 60) ? 'Perlu diulang lebih dulu: ' + name(low) : '') + '</p>';
+    return '<section class="card card-shadow stack rp-overall" aria-labelledby="rp-all"><h2 id="rp-all">Ringkasan belajarmu</h2>' + adviceHTML(avg) + detail + '</section>';
+  }
   function reportView() {
     const u = user();
     const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -2015,7 +2020,7 @@
       pgHero({ tone: 'tone-lav', title: '<span class="t1">Laporan</span> <span class="t2">hasil</span> <span class="t3">belajar</span>', sub: esc(u.name) + ' · diperbarui ' + today,
         actions: '<button type="button" class="btn btn-small btn-primary" data-act="printReport">Cetak atau simpan PDF</button><a class="btn btn-small" href="#dashboard">Kembali ke beranda</a>',
         mood: avg !== null && avg >= 80 ? 'right' : 'think', say: say }) +
-      reportCourse(COURSES.speaking, true) + reportCourse(COURSES.grammar, true) +
+      overallHTML(avg) + reportCourse(COURSES.speaking, true) + reportCourse(COURSES.grammar, true) +
       '<p class="muted rp-foot">Nilai diambil dari percobaan terakhir. Data tersimpan di browser ini saja.</p></main>' + FOOT;
   }
 
@@ -2234,6 +2239,41 @@
     if (P.status === null) { const inp = $('#fill-input'); if (inp) P.value = inp.value; }
     P.states[P.exIdx] = { status: P.status, picked: P.picked, value: P.value, placed: P.placed.slice() };
   }
+  /* soal yang dijawab salah, untuk ditampilkan di hasil dan laporan */
+  function wrongList(exs) {
+    const out = [];
+    const full = (x) => (x.before ? x.before + ' ' : '') + x.answers[0] + (x.after ? ' ' + x.after : '');
+    exs.forEach((ex, i) => {
+      if (P.results[i] !== false) return;
+      if (ex.type === 'fillset') {
+        const fs = fsState(i);
+        ex.items.forEach((it, k) => { if (fs.first[k] === false) out.push({ q: it.q || ex.q, a: full(it) }); });
+      } else out.push({ q: ex.q, a: ex.type === 'mc' ? ex.options[ex.answer] : (ex.type === 'fill' ? full(ex) : ex.answer) });
+    });
+    return out;
+  }
+  function recordScore(cx) {
+    const right = P.results.filter(Boolean).length;
+    const p = prog(cx.lesson.id);
+    const prev = p.scores[cx.step.key] || {};
+    p.scores[cx.step.key] = { right: right, total: cx.exs.length, attempts: (prev.attempts || 0) + 1, best: Math.max(prev.best || 0, right), wrong: wrongList(cx.exs) };
+    save();
+  }
+  /* kata penyemangat, kesimpulan, dan saran menurut persentase benar */
+  function adviceOf(pc) {
+    if (pc === 100) return ['Sempurna! Usahamu terbayar, pertahankan ya.', 'Semua jawabanmu benar. Materi ini sudah kamu kuasai.', 'Lanjut ke materi berikutnya, dan coba buat 3 kalimat sendiri dari materi ini.'];
+    if (pc >= 80) return ['Hebat! Tinggal sedikit lagi sampai sempurna.', 'Pemahamanmu sudah kuat, hanya ada sedikit yang keliru.', 'Baca lagi soal yang salah, lalu lanjut ke materi berikutnya.'];
+    if (pc >= 60) return ['Bagus, kamu sudah setengah jalan lebih. Terus semangat!', 'Dasarnya sudah paham, tetapi beberapa aturan masih tertukar.', 'Buka lagi langkah Pahami, perhatikan bagian kesalahan yang sering terjadi, lalu ulangi besok.'];
+    return ['Tidak apa-apa salah, itu bagian dari belajar. Kamu pasti bisa!', 'Materi ini belum nempel, jadi perlu dipelajari sekali lagi pelan-pelan.', 'Mulai dari langkah Pelajari, dengarkan contohnya sambil ditirukan, baru kerjakan latihan lagi.'];
+  }
+  function adviceHTML(pc) {
+    const a = adviceOf(pc);
+    return '<dl class="rpa"><div><dt>💪 Semangat</dt><dd>' + a[0] + '</dd></div><div><dt>📌 Kesimpulan</dt><dd>' + a[1] + '</dd></div><div><dt>💡 Saran</dt><dd>' + a[2] + '</dd></div></dl>';
+  }
+  function wrongHTML(list, label) {
+    if (!list || !list.length) return '';
+    return '<details class="rpa-wrong"><summary>' + esc(label) + ' (' + list.length + ')</summary><ul>' + list.map((w) => '<li><span>' + esc(w.q) + '</span><b>Jawaban benar: ' + esc(w.a) + '</b></li>').join('') + '</ul></details>';
+  }
   function gotoEx(i) {
     saveEx();
     P.exIdx = i;
@@ -2422,14 +2462,6 @@
       render({ keepScroll: true });
       return;
     }
-    if (act === 'fsRetry') {
-      const i = Number(el.getAttribute('data-i'));
-      const fs = fsState(P.exIdx);
-      fsSync(); fs.st[i] = ''; fs.v[i] = '';
-      render({ keepScroll: true });
-      const inp = document.querySelector('.fs-input[data-i="' + i + '"]'); if (inp) inp.focus();
-      return;
-    }
     if (act === 'choose') {
       if (P.status) return;
       const i = Number(el.getAttribute('data-i'));
@@ -2451,23 +2483,19 @@
       }
       return;
     }
-    if (act === 'retry') { P.enter = true; P.status = null; P.picked = null; P.value = ''; P.placed = []; render({ keepScroll: true }); return; }
     if (act === 'prevEx') { if (P.exIdx > 0) gotoEx(P.exIdx - 1); return; }
     if (act === 'nextEx') {
       if (P.exIdx < cx.exs.length - 1) { gotoEx(P.exIdx + 1); return; }
       let miss = -1;
       for (let i = 0; i < cx.exs.length; i++) { if (P.results[i] === undefined) { miss = i; break; } }
       if (miss >= 0) { toast('Soal nomor ' + (miss + 1) + ' belum dijawab. Jawab dulu ya.'); gotoEx(miss); return; }
-      saveEx(); P.summary = true; render();
+      saveEx(); recordScore(cx); P.summary = true; render();
       if (P.results.filter(Boolean).length / cx.exs.length >= 0.8) setTimeout(() => burst(document.querySelector('.qs-ring'), 40), 350);
       return;
     }
     if (act === 'redo') { P.enter = true; P.exIdx = 0; P.status = null; P.picked = null; P.value = ''; P.placed = []; P.results = []; P.states = {}; P.fs = {}; P.summary = false; P.sumSeen = false; render(); return; }
     if (act === 'finishEx') {
-      const right = P.results.filter(Boolean).length;
       const p = prog(cx.lesson.id);
-      const prev = p.scores[cx.step.key] || {};
-      p.scores[cx.step.key] = { right: right, total: cx.exs.length, attempts: (prev.attempts || 0) + 1, best: Math.max(prev.best || 0, right) };
       markStep(cx.lesson, cx.step.key);
       if (cx.step.key === 'ulas') { p.done = true; save(); P.complete = true; render(); }
       else goStep(cx.lesson, STEPS[STEPS.indexOf(cx.step) + 1].key);
