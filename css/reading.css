@@ -1,0 +1,63 @@
+/* Pede Reading */
+.pr-page { display: flex; flex-direction: column; gap: 16px; }
+.pr-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.pr-card { display: flex; gap: 14px; align-items: center; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 18px; text-decoration: none; color: inherit; }
+.pr-card:hover, .pr-card:focus-visible { border-color: #2F6FE4; text-decoration: none; }
+.pr-ico { font-size: 34px; }
+.pr-card-t { display: grid; gap: 2px; min-width: 0; }
+.pr-card-t strong { font-size: 17px; }
+.pr-meta { font-size: 13px; color: var(--muted); }
+.pr-own textarea { width: 100%; padding: 12px; font: inherit; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: inherit; resize: vertical; }
+
+.pr-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pr-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.pr-seg[hidden] { display: none; }
+.pr-opt { min-height: 44px; padding: 8px 14px; font: inherit; font-weight: 700; font-size: 14px; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.pr-opt[aria-pressed="true"] { background: #2F6FE4; border-color: #2F6FE4; color: #fff; }
+
+.pr-stage { height: 58vh; min-height: 320px; overflow-y: auto; border: 1px solid var(--line); border-radius: 22px; background: #FBF3EA; color: #111; }
+.pr-text { max-width: 640px; margin: 0 auto; padding: 18vh 18px 40vh; text-align: center; font-size: calc(26px * var(--pr-size, 1)); line-height: 1.75; font-weight: 600; }
+.pr-text p { margin: 0 0 1em; }
+.pr-text .pr-arti { display: none; font-size: .6em; font-weight: 400; color: #5B6475; margin-top: -1em; line-height: 1.5; }
+.show-arti .pr-text .pr-arti { display: block; }
+.pr-w { border-radius: 6px; padding: 0 2px; cursor: pointer; }
+.pr-w.w-ok { color: #127A43; background: #DDF4E6; }
+.pr-w.w-near { color: #8A5200; background: #FFEBC2; }
+.pr-w.w-bad { color: #B3261E; background: #FDDEDB; }
+.pr-w.w-miss { color: #B3261E; text-decoration: underline dashed; text-underline-offset: 5px; }
+.pr-w.w-now { box-shadow: inset 0 -4px 0 #2F6FE4; }
+
+.pr-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.pr-controls .pr-main { min-width: 220px; }
+.pr-controls .pr-main.is-rec { background: #C62F27; border-color: #C62F27; color: #fff; }
+.pr-status { margin: 0; text-align: center; font-size: 15px; }
+.pr-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; font-size: 13px; font-weight: 700; }
+.pr-legend .pr-w { cursor: default; }
+
+.pr-nums { display: flex; flex-wrap: wrap; gap: 10px; }
+.pr-nums div { flex: 1 1 120px; display: grid; padding: 12px; text-align: center; border: 1px solid var(--line); border-radius: 14px; }
+.pr-nums b { font-size: 28px; }
+.pr-nums span { font-size: 13px; color: var(--muted); }
+.pr-words { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.pr-wcard { display: grid; gap: 8px; align-content: start; padding: 12px 14px; border: 1px solid var(--line); border-left: 5px solid #2F6FE4; border-radius: 14px; }
+.pr-wcard.st-near { border-left-color: #D98A00; }
+.pr-wcard.st-bad, .pr-wcard.st-miss { border-left-color: #D2362C; }
+.pr-whead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.pr-whead b { font-size: 20px; }
+.pr-ipa { font-size: 19px; font-family: "Segoe UI", "Noto Sans", Arial, sans-serif; color: #2F6FE4; }
+.pr-note { width: 100%; font-size: 13px; color: var(--muted); }
+.pr-tips { margin: 0; padding-left: 18px; font-size: 13px; }
+.pr-test { margin: 0; font-size: 14px; font-weight: 700; }
+.pr-test:empty { display: none; }
+.pr-test.ok { color: #1B8A4E; }
+.pr-test.near { color: #B26B00; }
+.pr-test.bad { color: #D2362C; }
+@media (max-width: 640px) { .pr-stage { height: calc(100vh - 410px); min-height: 300px; } }
+
+@media screen {
+  html[data-theme="dark"] .pr-card, html[data-theme="dark"] .pr-opt, html[data-theme="dark"] .pr-own textarea { background: #121D30; }
+  html[data-theme="dark"] .pr-opt[aria-pressed="true"] { background: #2F6FE4; }
+  html[data-theme="dark"] .pr-ipa { color: #8CB4FF; }
+  html[data-theme="dark"] .pr-stage { background: #121D30; color: #EAF1FF; }
+  html[data-theme="dark"] .pr-text .pr-arti { color: #A9B8D4; }
+}

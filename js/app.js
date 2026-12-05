@@ -383,6 +383,7 @@
       '<div class="nav-dd-menu">' +
         '<a href="' + (u ? '#dashboard' : '#pelajaran-salam') + '"><strong>Pede Speaking</strong><span>Berani ngomong Inggris sehari-hari</span></a>' +
         '<a href="#grammar"><strong>Pede Grammar</strong><span>Tenses dan kalimat, dijelaskan runtut</span></a>' +
+        '<a href="#reading"><strong>Pede Reading</strong><span>Baca cerita, suaramu langsung diperiksa</span></a>' +
       '</div></div>';
   }
 
@@ -514,7 +515,7 @@
 
       cbSection(heroBtn) +
 
-      '<section id="program" class="band" style="background:var(--lav-light)"><div class="container section"><div class="sec-head"><span class="eyebrow">Program</span><h2>Pilih program belajarmu</h2><p class="muted" style="margin-top:10px;max-width:640px">Dua program dengan satu tujuan: berani memakai bahasa Inggris. Mulai dari yang paling kamu butuhkan, dan boleh ambil dua-duanya.</p></div>' +
+      '<section id="program" class="band" style="background:var(--lav-light)"><div class="container section"><div class="sec-head"><span class="eyebrow">Program</span><h2>Pilih program belajarmu</h2><p class="muted" style="margin-top:10px;max-width:640px">Tiga program dengan satu tujuan: berani memakai bahasa Inggris. Mulai dari yang paling kamu butuhkan, dan boleh ikut semuanya.</p></div>' +
         '<div class="price-grid prog-grid">' +
           '<div class="price-card card-shadow"><span class="chip chip-mint prog-chip">' + esc(COURSE.level) + '</span><h3 style="font-size:26px">Pede Speaking</h3><p class="muted">Berani ngomong Inggris lewat pelajaran pendek: kosakata dan ekspresi sehari-hari, lengkap dengan koreksi langsung.</p>' +
             '<ul><li>' + LESSONS.length + ' pelajaran, sekitar 10 menit per pelajaran</li><li>Latihan dengan penjelasan di setiap jawaban</li><li>Pelajaran 1 gratis, tanpa akun</li></ul>' +
@@ -522,6 +523,9 @@
           '<div class="price-card"><span class="chip chip-lav prog-chip">' + esc(GRAMMAR.level) + '</span><h3 style="font-size:26px">Pede Grammar</h3><p class="muted">Paham aturan kalimat Inggris langkah demi langkah, dari kapan dipakai sampai rumus dan kesalahan umumnya.</p>' +
             '<ul><li>Tenses dijelaskan runtut, dengan rumus berwarna dan contoh</li><li>Latihan, kuis, dan video penjelasan</li><li>Gratis dengan akun</li></ul>' +
             '<div class="btn-row"><a class="btn btn-primary" href="#grammar">' + (u ? 'Buka Pede Grammar' : 'Mulai Pede Grammar') + '</a></div></div>' +
+          '<div class="price-card"><span class="chip chip-mint prog-chip">Pemula</span><h3 style="font-size:26px">Pede Reading</h3><p class="muted">Baca cerita pendek dengan suara. Teksnya berjalan dan kata yang salah langsung ditandai.</p>' +
+            '<ul><li>Koreksi sambil membaca (perkiraan)</li><li>Bisa memakai teksmu sendiri</li><li>Cerita pertama tanpa akun</li></ul>' +
+            '<div class="btn-row"><a class="btn btn-primary" href="#reading">Buka Pede Reading</a></div></div>' +
         '</div></div></section>' +
 
       '<section class="container section" style="flex-direction:row;flex-wrap:wrap;align-items:center;gap:40px 56px"><div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:14px"><span class="eyebrow">Koreksi langsung</span><h2>Salah? Langsung dijelaskan.</h2><p class="muted">Tiap jawaban salah punya penjelasan singkat yang meniru cara Kang Aldo mengoreksi di kelas. Kamu bisa salah sebanyak yang kamu mau, tanpa ada yang melihat. Coba contoh di sebelah.</p></div>' +
@@ -777,7 +781,7 @@
       : '';
     return header(['dashboard']) + '<main id="main" class="page"><div class="stack" style="gap:10px"><span class="chip chip-mint" style="align-self:flex-start">' + (DB.testMode ? 'Mode uji: pelajaran premium terbuka' : 'Akun gratis') + '</span>' +
       '<h1 id="main-title" tabindex="-1">Halo, ' + esc(u.name) + '! Siap lanjut belajar?</h1></div>' +
-      '<nav class="course-tabs" aria-label="Pilih course"><a href="#dashboard"' + (c.key === 'speaking' ? ' aria-current="page"' : '') + '>Pede Speaking</a><a href="#grammar"' + (c.key === 'grammar' ? ' aria-current="page"' : '') + '>Pede Grammar</a></nav>' +
+      '<nav class="course-tabs" aria-label="Pilih course"><a href="#dashboard"' + (c.key === 'speaking' ? ' aria-current="page"' : '') + '>Pede Speaking</a><a href="#grammar"' + (c.key === 'grammar' ? ' aria-current="page"' : '') + '>Pede Grammar</a><a href="#reading">Pede Reading</a></nav>' +
       '<div class="cols"><div class="main">' + nextCard +
       '<section aria-labelledby="cm" class="stack"><div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px"><h2 id="cm" style="font-size:22px">' + esc(c.key === 'speaking' ? 'Pede Speaking' : 'Pede Grammar') + '</h2><span class="muted" style="font-size:15px">' + doneCount(c) + ' dari ' + c.lessons.length + ' ' + c.unit.toLowerCase() + ' selesai' + (c.all.length > c.lessons.length ? ' · ' + (c.all.length - c.lessons.length) + ' segera hadir' : '') + '</span></div>' +
       lessonList(c) + '</section></div>' +
@@ -2170,6 +2174,7 @@
   let pendingScroll = null;
   function render(opts) {
     if (RD.rec || RD.ask) { rdAbort(); RD.ask = null; }
+    if (window.PedeReading) window.PedeReading.stop();
     opts = opts || {};
     const y = window.scrollY;
     const r = parseRoute();
@@ -2180,6 +2185,11 @@
     else if (p[0] === 'dashboard') { if (!user()) { location.replace('#masuk'); return; } html = dashboard(); title = 'Beranda | pedeinggris'; }
     else if (p[0] === 'grammar') { if (!user()) { location.replace('#masuk'); return; } html = dashboard('grammar'); title = 'Grammar | pedeinggris'; }
     else if (p[0] === 'pelajaran') { html = lessonView(p[1], p[2]); const l = lessonById(p[1]); if (l) title = l.title + ' | pedeinggris'; }
+    else if (p[0] === 'reading') {
+      const v = window.PedeReading.view(p[1], { header: header, FOOT: FOOT, esc: esc, pgHero: pgHero, normWords: normWords, alignWords: alignWords, isNear: isNear, speechCtor: SR_CTOR, errText: rdErrText, user: user, store: store, save: save, toast: toast, stopAudio: stopAudio, back: ICON.back(22), lang: () => ACCENTS[accentKey()].lang, micOk: () => !!DB.micAck, micAllow: () => { DB.micAck = true; save(); } });
+      if (v.redirect) { location.replace(v.redirect); return; }
+      html = v.html; title = v.title;
+    }
     else if (p[0] === 'kuis') { html = kuisView(); title = 'Basic Grammar Quiz | pedeinggris'; }
     else if (p[0] === 'laporan') { if (!user()) { location.replace('#masuk'); return; } html = reportView(); title = 'Laporan hasil belajar | pedeinggris'; }
     else if (p[0] === 'data') { html = dataView(); title = 'Data saya | pedeinggris'; }
